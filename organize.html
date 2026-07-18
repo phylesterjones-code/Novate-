@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novate Organize Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#F2F5F9; --ink-soft:#8B9AAD; --paper:#0A0B0E; --paper-2:#161A21;
+    --card:#12151B; --olive:#2F6DFF; --olive-dark:#1F52CC; --brass:#5B9DFF;
+    --brass-soft:#25457A; --rust:#C06450; --steel:#6C8CAE; --purple:#9370D8; --line:rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  .site-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 30px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;}
+  .site-logo{font-family:'Fraunces',serif;font-weight:600;font-size:19px;}
+  .site-logo span{color:var(--brass);}
+  .site-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .site-link{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;padding:9px 13px;border:1px solid var(--line);background:transparent;color:var(--ink);}
+  .site-link.primary{background:var(--olive);border-color:var(--olive);color:#fff;}
+  .wrap{max-width:1180px;margin:0 auto;padding:38px 28px 80px;}
+
+  .masthead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px;flex-wrap:wrap;gap:10px;}
+  .masthead h1{font-family:'Fraunces',serif;font-weight:600;font-size:34px;margin:0;}
+  .masthead .sub{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--brass);text-transform:uppercase;margin-top:7px;}
+  .masthead .meta{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-soft);text-align:right;}
+
+  .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+  .saved-toggle{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--ink-soft);text-decoration:underline;cursor:pointer;background:none;border:none;text-transform:uppercase;padding:0;}
+  .saved-list{display:none;background:var(--card);border:1px solid var(--line);padding:16px;margin-bottom:16px;border-radius:2px;box-shadow:0 18px 50px rgba(0,0,0,.22);}
+  .saved-list.open{display:block;}
+  .saved-item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;}
+  .saved-item:last-child{border-bottom:none;}
+  .saved-item button{padding:5px 11px;font-size:10.5px;}
+  .empty-note{color:var(--ink-soft);font-size:13px;font-style:italic;}
+
+  .tabs{display:flex;gap:4px;margin-bottom:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);}
+  .tab{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.5px;text-transform:uppercase;
+    padding:10px 16px;cursor:pointer;color:var(--ink-soft);border-bottom:2px solid transparent;background:none;border-left:none;border-right:none;border-top:none;
+  }
+  .tab.active{color:var(--ink);border-bottom-color:var(--olive);font-weight:600;background:rgba(47,109,255,.06);}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:26px;margin-bottom:20px;box-shadow:0 16px 45px rgba(0,0,0,.16);}
+  .panel h2{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin:0 0 4px;}
+  .panel .desc{color:var(--ink-soft);font-size:13px;margin:0 0 20px;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:2px;color:var(--brass);text-transform:uppercase;margin-bottom:6px;}
+
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px;}
+  input[type=text],input[type=number],input[type=date],select,textarea{
+    width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:2px;background:var(--paper);
+    font-family:'Inter',sans-serif;font-size:13.5px;color:var(--ink);
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--olive);background:var(--card);box-shadow:0 0 0 3px rgba(47,109,255,.12);}
+  .row2{display:grid;grid-template-columns:1fr;gap:14px;}
+  .row3{display:grid;grid-template-columns:1fr;gap:14px;}
+  @media(min-width:640px){.row2{grid-template-columns:1fr 1fr;} .row3{grid-template-columns:1fr 1fr 1fr;}}
+
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px;}
+  .badge{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:14px;color:#fff;}
+
+  table.grid{width:100%;border-collapse:collapse;margin-bottom:14px;}
+  table.grid th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);padding:8px 8px;border-bottom:1px solid var(--line);}
+  table.grid td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+  table.grid input,table.grid select{padding:7px 8px;font-size:13px;}
+  .rm-btn{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--rust);background:none;border:none;cursor:pointer;padding:4px 6px;}
+  .add-row-btn{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--olive);background:none;border:1px dashed var(--olive);border-radius:2px;padding:8px 14px;cursor:pointer;margin-bottom:16px;}
+
+  .check-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);}
+  .check-row:last-child{border-bottom:none;}
+  .check-row input[type=checkbox]{width:17px;height:17px;margin-top:2px;accent-color:var(--olive);flex-shrink:0;}
+  .check-row .cr-label{font-size:13.5px;font-weight:600;}
+  .check-row .cr-sub{font-size:11.5px;color:var(--ink-soft);margin-top:2px;}
+  .check-row .cr-date{margin-left:auto;flex-shrink:0;}
+  .check-row .cr-date input{width:140px;}
+
+  .bucket-card{border:1px solid var(--line);border-radius:2px;padding:16px;margin-bottom:12px;background:var(--paper-2);}
+  .bucket-card .bc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .bucket-card .bc-name{font-family:'Fraunces',serif;font-weight:600;font-size:16px;}
+  .bucket-card .bc-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--brass);text-transform:uppercase;}
+  .bucket-bar{height:8px;background:var(--paper-2);border-radius:4px;overflow:hidden;margin-top:8px;}
+  .bucket-bar i{display:block;height:100%;background:var(--olive);}
+
+  .ips-summary{background:var(--paper-2);border:1px solid var(--line);border-radius:2px;padding:16px 18px;margin-bottom:16px;}
+  .ips-row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line);}
+  .ips-row:last-child{border-bottom:none;}
+  .ips-row .k{color:var(--ink-soft);}
+  .ips-row .v{font-weight:600;}
+
+  .nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);}
+  button{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:10px 18px;border-radius:2px;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink);}
+  button.primary{background:var(--olive);border-color:var(--olive);color:#fff;}
+  button.primary:hover{background:var(--olive-dark);}
+  button.ghost{border-color:var(--line);color:var(--ink-soft);}
+
+  .summary-block{margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--line);}
+  .summary-block:last-child{border-bottom:none;}
+  .summary-block h3{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--brass);margin:0 0 10px;}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:1px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;}
+  .toast.show{opacity:1;}
+  .plan-hero{background:linear-gradient(135deg,#12151B,#18233A);border:1px solid var(--line);border-left:4px solid var(--olive);padding:24px;margin-bottom:18px;}
+  .plan-hero h2{font-size:28px;margin:0 0 7px}.plan-hero p{color:var(--ink-soft);margin:0;line-height:1.6}
+  .metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 22px}.metric{background:var(--paper-2);border:1px solid var(--line);padding:15px}.metric .mk{font:10px 'IBM Plex Mono',monospace;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft)}.metric .mv{font-family:'Fraunces',serif;font-size:23px;margin-top:7px}
+  .plan-table-wrap{overflow-x:auto}.plan-table{width:100%;border-collapse:collapse}.plan-table th{background:var(--olive);color:#fff;text-align:right;font:10px 'IBM Plex Mono',monospace;letter-spacing:.7px;text-transform:uppercase;padding:10px 9px}.plan-table th:first-child,.plan-table td:first-child{text-align:left}.plan-table td{text-align:right;padding:9px;border-bottom:1px solid var(--line);font-size:12.5px}.plan-table tr:last-child td{font-weight:700;color:var(--brass)}
+  .plan-output{background:var(--card);border:1px solid var(--line);padding:26px;margin-top:20px}.plan-brand{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}.plan-brand-name{font:600 20px 'Fraunces',serif}.plan-brand-name span{color:var(--brass)}.plan-meta{text-align:right;color:var(--ink-soft);font:10px 'IBM Plex Mono',monospace;line-height:1.7}.plan-goals{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:18px 0}.plan-goal{background:var(--paper-2);border:1px solid var(--line);padding:15px}.plan-goal b{display:block;font-size:12px;margin-bottom:6px}.plan-goal span{color:var(--ink-soft);font-size:12.5px;line-height:1.55}.plan-disclaimer{font-size:10.5px;color:var(--ink-soft);line-height:1.5;margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  @media(max-width:760px){.metric-grid{grid-template-columns:1fr 1fr}.plan-goals{grid-template-columns:1fr}.plan-brand{display:block}.plan-meta{text-align:left;margin-top:10px}}
+
+  @media(max-width:700px){.site-nav{padding:15px 16px;align-items:flex-start}.site-actions{justify-content:flex-end}.wrap{padding:28px 16px 60px}.masthead h1{font-size:29px}.panel{padding:20px}.tabs{overflow-x:auto;flex-wrap:nowrap}.tab{white-space:nowrap}.check-row{flex-wrap:wrap}.check-row .cr-date{margin-left:27px}.table-scroll{overflow-x:auto}}
+
+  @media print{
+    .site-nav,.toolbar,.tabs,.saved-list,.nav-row,button,.no-print{display:none !important;}
+    body{background:#fff;color:#111;} .wrap{max-width:none;padding:0}.masthead{display:none}
+    #tab-intake,#tab-organize,#tab-protect,#tab-invest,#tab-summary{display:none !important;}
+    #tab-plan{display:block !important;} #tab-plan .plan-editor{display:none !important;}
+    .plan-output{display:block;background:#fff;color:#172033;border:0;padding:0;margin:0}.plan-brand{border-bottom:2px solid #2F6DFF}.plan-brand-name span{color:#2F6DFF}.plan-meta,.plan-output .plan-disclaimer,.plan-goal span{color:#536174}
+    .plan-hero{background:#101827 !important;color:#fff;border-left:5px solid #2F6DFF;-webkit-print-color-adjust:exact;print-color-adjust:exact}.plan-hero p{color:#cad3df}.metric{background:#eef2f7;border-color:#d7dfeb}.plan-table th{background:#2F6DFF !important;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.plan-table td{border-color:#d7dfeb}.plan-table tr:last-child td{color:#1f52cc}.plan-goal{background:#f4f6f9;border-color:#d7dfeb}
+    @page{size:landscape;margin:.45in;}
+  }
+</style>
+</head>
+<body>
+<nav class="site-nav"><a class="site-logo" href="index.html">Novate <span>Investments</span></a><div class="site-actions"><a class="site-link" href="portal.html">Client Portal</a><a class="site-link primary" href="index.html">Main Website</a></div></nav>
+<div class="wrap">
+  <div class="masthead">
+    <div><h1>Novate Plan Builder</h1><div class="sub">Assess → Organize → Protect → Invest Workspace</div></div>
+    <div class="meta" id="recordMeta">NO CLIENT LOADED</div>
+  </div>
+
+  <div class="toolbar">
+    <button class="saved-toggle" id="savedToggle">▸ Saved clients (<span id="savedCount">0</span>)</button>
+    <div style="display:flex;gap:8px">
+      <button class="ghost" id="newClientBtn">+ New Client</button>
+      <button class="ghost" id="printBtn">Print Plan</button>
+    </div>
+  </div>
+  <div class="saved-list" id="savedList"></div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="intake">1 · Import Assessment</button>
+    <button class="tab" data-tab="organize">2 · Organize</button>
+    <button class="tab" data-tab="plan">3 · 8-Year Plan</button>
+    <button class="tab" data-tab="protect">4 · Protect</button>
+    <button class="tab" data-tab="invest">5 · Invest</button>
+    <button class="tab" data-tab="summary">6 · Plan Summary</button>
+  </div>
+
+  <div id="tab-intake"></div>
+  <div id="tab-organize" class="hide"></div>
+  <div id="tab-plan" class="hide"></div>
+  <div id="tab-protect" class="hide"></div>
+  <div id="tab-invest" class="hide"></div>
+  <div id="tab-summary" class="hide"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= DATA MODEL ================= */
+let client = null;
+let currentId = null;
+
+function blankClient(){
+  return {
+    id: 'client_' + Date.now(),
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    intake: {
+      name:'', email:'', ageBracket:'', assets:'', family:false, veteran:false,
+      depCount:'', depAges:'', famPriority:'', vetStatus:'', tsp:'',
+      goals:[], otherGoal:'', objective:'', risk:'', horizon:'', liquidity:''
+    },
+    organize: {
+      accounts: [],
+      beneficiaries: [
+        {account:'TSP / 401(k)', current:'', status:'Not reviewed'},
+        {account:'IRA', current:'', status:'Not reviewed'},
+        {account:'Life Insurance', current:'', status:'Not reviewed'},
+      ],
+      estate: [
+        {doc:'Will', status:'Unknown'},
+        {doc:'Trust', status:'Unknown'},
+        {doc:'Power of Attorney', status:'Unknown'},
+        {doc:'Healthcare Directive', status:'Unknown'},
+      ],
+      compliance: {
+        consent:false, advDelivered:false, advDate:'', agreementSigned:false, agreementDate:'',
+        recordingStored:false, nextMeeting:''
+      },
+      context: {
+        trigger:'', spousePartner:'', existingRelationships:'', debtFlag:'', debtNotes:'', insuranceSnapshot:''
+      }
+    },
+    cashflow: {
+      monthlyIncome:'', savingsRatePct:''
+    },
+    eightYearPlan: {
+      startYear:new Date().getFullYear(), brokerageStart:'', brokerageAnnual:'', retirementStart:'', retirementAnnual:'', iraStart:'', iraAnnual:'', otherStart:'', otherAnnual:'',
+      returnRate:'8', dividendYield:'2.2', goldStart:'0', goldAnnual:'0', targetPortfolio:'', incomeGoal:'', primaryGoal:'', milestoneGoal:'', assumptionsNote:''
+    },
+    protect: {
+      monthlyExpenses:'', currentEmergencyFund:'', insurance:[
+        {type:'Life', hasCoverage:'', amount:'', notes:''},
+        {type:'Disability', hasCoverage:'', amount:'', notes:''},
+        {type:'Homeowners/Renters', hasCoverage:'', amount:'', notes:''},
+        {type:'Umbrella', hasCoverage:'', amount:'', notes:''},
+      ]
+    },
+    invest: {
+      buckets: [
+        {name:'Cash Reserve', targetPct:'', currentAmt:''},
+        {name:'Retirement Accounts', targetPct:'', currentAmt:''},
+        {name:'Taxable Brokerage', targetPct:'', currentAmt:''},
+        {name:'Education (529)', targetPct:'', currentAmt:''},
+        {name:'Hard Assets', targetPct:'', currentAmt:''},
+        {name:'Legacy Assets', targetPct:'', currentAmt:''},
+      ]
+    }
+  };
+}
+
+/* ================= STORAGE ================= */
+const PORTAL_KEY = 'novateClientRecords';
+function allPortalRecords(){ try{return JSON.parse(localStorage.getItem(PORTAL_KEY)||'{}');}catch(e){return {};} }
+function writePortalRecords(records){ localStorage.setItem(PORTAL_KEY, JSON.stringify(records)); }
+function assessmentToClient(rec){
+  const a = rec.assessment || rec.data || {};
+  const c = blankClient();
+  c.id = rec.id || a.id || c.id;
+  c.createdAt = rec.createdAt || c.createdAt;
+  c.updatedAt = rec.updatedAt || c.updatedAt;
+  c.intake = {...c.intake, ...a};
+  c.intake.ageBracket = a.ageBracket || a.age_bracket || '';
+  c.intake.otherGoal = a.otherGoal || a.other_goal || '';
+  c.intake.vetStatus = a.vetStatus || a.vet_status || '';
+  c.intake.goals = Array.isArray(a.goals) ? a.goals : (typeof a.goals==='string' ? a.goals.split(',').map(x=>x.trim()).filter(Boolean) : []);
+  if(rec.plan) c = {...c, ...rec.plan, id:c.id, intake:{...c.intake,...(rec.plan.intake||{})}};
+  return c;
+}
+async function saveClient(){
+  if(!client) return;
+  client.updatedAt = new Date().toISOString();
+  const records = allPortalRecords();
+  const rec = records[client.id] || {id:client.id, assessment:{...client.intake}, notes:[], createdAt:client.createdAt};
+  rec.assessment = {...rec.assessment, ...client.intake, id:client.id};
+  rec.plan = client;
+  rec.status = 'Organize in progress';
+  rec.updatedAt = client.updatedAt;
+  records[client.id] = rec;
+  writePortalRecords(records);
+  showToast('Saved.'); refreshSavedList();
+}
+async function listClients(){ return Object.keys(allPortalRecords()).map(id=>'planclient:'+id); }
+async function loadClient(key){ const id=key.replace(/^planclient:/,''); const rec=allPortalRecords()[id]; return rec ? assessmentToClient(rec) : null; }
+async function deleteClient(key){ const id=key.replace(/^planclient:/,''); const records=allPortalRecords(); delete records[id]; writePortalRecords(records); refreshSavedList(); showToast('Deleted.'); }
+window.openClient = async function(key){ const rec=await loadClient(key); if(!rec)return; client=rec; currentId=rec.id; document.getElementById('savedList').classList.remove('open'); renderAll(); };
+window.deleteClient = deleteClient;
+async function refreshSavedList(){
+  const keys=await listClients(); document.getElementById('savedCount').textContent=keys.length; const list=document.getElementById('savedList');
+  if(keys.length===0){list.innerHTML='<div class="empty-note">No saved clients yet.</div>';return;}
+  const items=await Promise.all(keys.map(loadClient)); items.sort((a,b)=>(b&&b.updatedAt||'').localeCompare(a&&a.updatedAt||''));
+  list.innerHTML=items.filter(Boolean).map(rec=>`<div class="saved-item"><div><b>${esc(rec.intake.name||'Unnamed client')}</b> <span style="color:var(--ink-soft)">— updated ${new Date(rec.updatedAt).toLocaleDateString()}</span></div><div><button class="ghost" onclick="openClient('planclient:${rec.id}')">Open</button><button class="ghost" onclick="deleteClient('planclient:${rec.id}')">Delete</button></div></div>`).join('');
+}
+
+/* ================= UTIL ================= */
+function esc(s){ return (s==null?'':String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+function $(id){ return document.getElementById(id); }
+const AGE_LABELS = {young:'Young Professional (18–35)', midlife:'Midlife (36–64)', senior:'Senior (65+)'};
+
+function switchTab(tab){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===tab));
+  ['intake','organize','plan','protect','invest','summary'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('hide', t!==tab);
+  });
+  if(tab==='organize') renderOrganize();
+  if(tab==='plan') renderEightYearPlan();
+  if(tab==='protect') renderProtect();
+  if(tab==='invest') renderInvest();
+  if(tab==='summary') renderSummary();
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click', ()=>{
+  if(!client){ showToast('Start or load a client first.'); return; }
+  switchTab(t.dataset.tab);
+}));
+
+/* ================= TAB 1: INTAKE / IMPORT ================= */
+function renderIntake(){
+  const i = client ? client.intake : blankClient().intake;
+  $('tab-intake').innerHTML = `
+    <div class="panel">
+      <div class="eyebrow">Step 1</div>
+      <h2>Import Assessment Results</h2>
+      <p class="desc">Copy these fields directly from the client's completed Novate Assessment / Financial Snapshot. This becomes the foundation for everything else in this workspace.</p>
+
+      <div class="row2">
+        <div class="field"><label>Client name</label><input type="text" id="in_name" value="${esc(i.name)}"/></div>
+        <div class="field"><label>Email</label><input type="text" id="in_email" value="${esc(i.email)}"/></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label>Age bracket</label>
+          <select id="in_age"><option value="">Select…</option>
+            ${Object.keys(AGE_LABELS).map(k=>`<option value="${k}" ${i.ageBracket===k?'selected':''}>${AGE_LABELS[k]}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field"><label>Investable assets</label>
+          <select id="in_assets"><option value="">Select…</option>
+            ${['Under $10,000','$10,000 – $49,999','$50,000 – $99,999','$100,000 – $249,999','$250,000 – $999,999','$1,000,000+'].map(o=>`<option ${i.assets===o?'selected':''}>${o}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field"><label>Primary objective</label>
+          <select id="in_objective"><option value="">Select…</option>
+            ${['Capital growth','Income generation','Capital preservation','Speculation'].map(o=>`<option ${i.objective===o?'selected':''}>${o}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field"><label>Risk tolerance</label>
+          <select id="in_risk"><option value="">Select…</option>
+            ${['Conservative','Moderately conservative','Moderate','Moderately aggressive','Aggressive'].map(o=>`<option ${i.risk===o?'selected':''}>${o}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field"><label>Time horizon</label>
+          <select id="in_horizon"><option value="">Select…</option>
+            ${['Under 2 years','2 – 5 years','5 – 10 years','10 – 20 years','20+ years'].map(o=>`<option ${i.horizon===o?'selected':''}>${o}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field"><label>Liquidity needs</label>
+          <select id="in_liquidity"><option value="">Select…</option>
+            ${['Within 12 months','Occasionally, as needed','Rarely — long-term funds only'].map(o=>`<option ${i.liquidity===o?'selected':''}>${o}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:6px">
+        <label><input type="checkbox" id="in_family" ${i.family?'checked':''} style="width:auto;margin-right:8px;accent-color:var(--olive)"/> Family / dependents overlay applies</label>
+      </div>
+      <div class="row3" id="familyFields" style="${i.family?'':'display:none'}">
+        <div class="field"><label>Number of dependents</label><input type="text" id="in_depCount" value="${esc(i.depCount)}"/></div>
+        <div class="field"><label>Ages of dependents</label><input type="text" id="in_depAges" value="${esc(i.depAges)}"/></div>
+        <div class="field"><label>Top family priority</label><input type="text" id="in_famPriority" value="${esc(i.famPriority)}"/></div>
+      </div>
+
+      <div class="field">
+        <label><input type="checkbox" id="in_veteran" ${i.veteran?'checked':''} style="width:auto;margin-right:8px;accent-color:var(--olive)"/> Veteran / military overlay applies</label>
+      </div>
+      <div class="row2" id="vetFields" style="${i.veteran?'':'display:none'}">
+        <div class="field"><label>Status</label><input type="text" id="in_vetStatus" value="${esc(i.vetStatus)}" placeholder="Active Duty / National Guard / Reserves / Veteran / Retired"/></div>
+        <div class="field"><label>TSP status</label><input type="text" id="in_tsp" value="${esc(i.tsp)}"/></div>
+      </div>
+
+      <div class="field">
+        <label>Stated goals (comma-separated, from assessment)</label>
+        <input type="text" id="in_goals" value="${esc((i.goals||[]).join(', '))}" placeholder="e.g. Travel more, Pay for college"/>
+      </div>
+      <div class="field"><label>Goal in their own words</label><input type="text" id="in_otherGoal" value="${esc(i.otherGoal)}"/></div>
+
+      <div class="nav-row"><span></span><button class="primary" id="intakeNext">Save &amp; Continue to Organize →</button></div>
+    </div>
+  `;
+  const famCb = $('in_family'), vetCb = $('in_veteran');
+  famCb.addEventListener('change', ()=> $('familyFields').style.display = famCb.checked ? '' : 'none');
+  vetCb.addEventListener('change', ()=> $('vetFields').style.display = vetCb.checked ? '' : 'none');
+
+  $('intakeNext').onclick = async () => {
+    if(!client) client = blankClient();
+    const c = client.intake;
+    c.name=$('in_name').value.trim(); c.email=$('in_email').value.trim();
+    c.ageBracket=$('in_age').value; c.assets=$('in_assets').value; c.objective=$('in_objective').value;
+    c.risk=$('in_risk').value; c.horizon=$('in_horizon').value; c.liquidity=$('in_liquidity').value;
+    c.family=famCb.checked; c.veteran=vetCb.checked;
+    c.depCount=$('in_depCount')?.value||''; c.depAges=$('in_depAges')?.value||''; c.famPriority=$('in_famPriority')?.value||'';
+    c.vetStatus=$('in_vetStatus')?.value||''; c.tsp=$('in_tsp')?.value||'';
+    c.goals = $('in_goals').value.split(',').map(s=>s.trim()).filter(Boolean);
+    c.otherGoal = $('in_otherGoal').value.trim();
+    if(!c.name){ showToast('Client name is required.'); return; }
+    await saveClient();
+    updateMeta();
+    switchTab('organize');
+  };
+}
+
+function updateMeta(){
+  if(!client){ $('recordMeta').textContent = 'NO CLIENT LOADED'; return; }
+  $('recordMeta').innerHTML = `${esc(client.intake.name || 'UNNAMED')} &nbsp;·&nbsp; ${client.id}`;
+}
+
+/* ================= TAB 2: ORGANIZE ================= */
+function renderOrganize(){
+  const o = client.organize;
+  const acctRows = o.accounts.map((a,idx)=>`
+    <tr>
+      <td><select data-idx="${idx}" data-f="category" class="acct-f"><option ${a.category==='Banking'?'selected':''}>Banking</option><option ${a.category==='Retirement'?'selected':''}>Retirement</option><option ${a.category==='Investments'?'selected':''}>Investments</option><option ${a.category==='Insurance'?'selected':''}>Insurance</option></select></td>
+      <td><input type="text" data-idx="${idx}" data-f="institution" class="acct-f" value="${esc(a.institution)}" placeholder="Institution"/></td>
+      <td><input type="text" data-idx="${idx}" data-f="type" class="acct-f" value="${esc(a.type)}" placeholder="e.g. TSP, HYSA"/></td>
+      <td><input type="text" data-idx="${idx}" data-f="balance" class="acct-f" value="${esc(a.balance)}" placeholder="$"/></td>
+      <td><input type="text" data-idx="${idx}" data-f="notes" class="acct-f" value="${esc(a.notes)}" placeholder="Notes"/></td>
+      <td><button class="rm-btn" data-idx="${idx}" id="rmAcct">✕</button></td>
+    </tr>`).join('');
+
+  const benRows = o.beneficiaries.map((b,idx)=>`
+    <tr>
+      <td>${esc(b.account)}</td>
+      <td><input type="text" data-idx="${idx}" data-f="current" class="ben-f" value="${esc(b.current)}" placeholder="Current beneficiary"/></td>
+      <td><select data-idx="${idx}" data-f="status" class="ben-f">
+        <option ${b.status==='Not reviewed'?'selected':''}>Not reviewed</option>
+        <option ${b.status==='Confirmed current'?'selected':''}>Confirmed current</option>
+        <option ${b.status==='Needs update'?'selected':''}>Needs update</option>
+      </select></td>
+    </tr>`).join('');
+
+  const estRows = o.estate.map((e,idx)=>`
+    <tr>
+      <td>${esc(e.doc)}</td>
+      <td><select data-idx="${idx}" data-f="status" class="est-f">
+        <option ${e.status==='Unknown'?'selected':''}>Unknown</option>
+        <option ${e.status==='Exists / current'?'selected':''}>Exists / current</option>
+        <option ${e.status==='Needs review'?'selected':''}>Needs review</option>
+        <option ${e.status==='Needs creation'?'selected':''}>Needs creation</option>
+        <option ${e.status==='Not applicable'?'selected':''}>Not applicable</option>
+      </select></td>
+    </tr>`).join('');
+
+  const c = o.compliance;
+  const ctx = o.context;
+  const cf = client.cashflow;
+  const income = parseFloat(cf.monthlyIncome)||0;
+  const ratePct = parseFloat(cf.savingsRatePct)||0;
+  const savingsAmt = income * (ratePct/100);
+  const spendable = income - savingsAmt;
+
+  $('tab-organize').innerHTML = `
+    <div class="panel">
+      <div class="eyebrow">Step 2 · Context &amp; Discovery</div>
+      <h2>Client Context</h2>
+      <p class="desc">Quick discovery questions — not a deep dive, just enough to know where to focus today.</p>
+      <div class="field"><label>What prompted this now?</label><input type="text" id="ctx_trigger" value="${esc(ctx.trigger)}" placeholder="New job, PCS, marriage, inheritance..."/></div>
+      <div class="row2">
+        <div class="field"><label>Spouse / partner involvement</label>
+          <select id="ctx_spouse"><option value="">Select…</option>
+            ${['Yes, co-investing together','Yes, but planning separately','No','Not applicable'].map(o=>`<option ${ctx.spousePartner===o?'selected':''}>${o}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field"><label>Existing advisor / CPA / insurance agent?</label><input type="text" id="ctx_relationships" value="${esc(ctx.existingRelationships)}" placeholder="e.g. None / CPA: Jane Doe"/></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Carries credit card / high-interest debt?</label>
+          <select id="ctx_debt"><option value="">Select…</option>
+            <option ${ctx.debtFlag==='Yes'?'selected':''}>Yes</option>
+            <option ${ctx.debtFlag==='No'?'selected':''}>No</option>
+          </select>
+        </div>
+        <div class="field"><label>Debt notes</label><input type="text" id="ctx_debtNotes" value="${esc(ctx.debtNotes)}"/></div>
+      </div>
+      <div class="field"><label>Existing insurance snapshot (quick gut-check)</label>
+        <select id="ctx_insSnap"><option value="">Select…</option>
+          <option ${ctx.insuranceSnapshot==='Has life & disability'?'selected':''}>Has life &amp; disability</option>
+          <option ${ctx.insuranceSnapshot==='Has some, gaps likely'?'selected':''}>Has some, gaps likely</option>
+          <option ${ctx.insuranceSnapshot==='Little to none'?'selected':''}>Little to none</option>
+          <option ${ctx.insuranceSnapshot==='Unsure'?'selected':''}>Unsure</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="panel" style="border-color:var(--olive)">
+      <div class="eyebrow">Step 3 · Pay Yourself First</div>
+      <h2>Income &amp; Savings Rate</h2>
+      <p class="desc">No line-item budget — savings comes off the top automatically, the rest is spent freely.</p>
+      <div class="row3">
+        <div class="field"><label>Monthly take-home income</label><input type="number" id="cf_income" value="${esc(cf.monthlyIncome)}"/></div>
+        <div class="field"><label>Target savings rate (%)</label><input type="number" id="cf_rate" value="${esc(cf.savingsRatePct)}"/></div>
+        <div class="field"><label>Resulting savings / month</label><input type="text" value="$${savingsAmt.toLocaleString(undefined,{maximumFractionDigits:0})}" disabled/></div>
+      </div>
+      <div class="ips-summary">
+        <div class="ips-row"><span class="k">Automated savings (off the top)</span><span class="v">$${savingsAmt.toLocaleString(undefined,{maximumFractionDigits:0})} / mo</span></div>
+        <div class="ips-row"><span class="k">Freely spendable — no budget needed</span><span class="v">$${spendable.toLocaleString(undefined,{maximumFractionDigits:0})} / mo</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow">Step 4 · NFOS Level 2</div>
+      <h2>Account Inventory</h2>
+      <p class="desc">Document every account live during the Organize meeting.</p>
+      <table class="grid">
+        <tr><th>Category</th><th>Institution</th><th>Type</th><th>Balance</th><th>Notes</th><th></th></tr>
+        ${acctRows}
+      </table>
+      <button class="add-row-btn" id="addAcct">+ Add Account</button>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:19px">Beneficiary Review</h2>
+      <table class="grid">
+        <tr><th>Account</th><th>Current Beneficiary</th><th>Status</th></tr>
+        ${benRows}
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:19px">Estate Documents</h2>
+      <table class="grid">
+        <tr><th>Document</th><th>Status</th></tr>
+        ${estRows}
+      </table>
+      <p style="font-size:11.5px;color:var(--ink-soft);font-style:italic;margin-top:6px">Informational only — refer to an estate planning attorney for drafting or legal review.</p>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:19px">Compliance Checklist</h2>
+      <div class="check-row"><input type="checkbox" id="c_consent" ${c.consent?'checked':''}/><div><div class="cr-label">Recording consent obtained verbally</div><div class="cr-sub">Confirm before recording begins.</div></div></div>
+      <div class="check-row"><input type="checkbox" id="c_adv" ${c.advDelivered?'checked':''}/><div><div class="cr-label">Form ADV Part 2 delivered &amp; receipt confirmed</div></div><div class="cr-date"><input type="date" id="c_advDate" value="${esc(c.advDate)}"/></div></div>
+      <div class="check-row"><input type="checkbox" id="c_agreement" ${c.agreementSigned?'checked':''}/><div><div class="cr-label">Advisory agreement signed</div></div><div class="cr-date"><input type="date" id="c_agreementDate" value="${esc(c.agreementDate)}"/></div></div>
+      <div class="check-row"><input type="checkbox" id="c_recording" ${c.recordingStored?'checked':''}/><div><div class="cr-label">Recording/transcript stored per firm recordkeeping policy</div></div></div>
+      <div class="field" style="margin-top:14px"><label>Next meeting date</label><input type="date" id="c_nextMeeting" value="${esc(c.nextMeeting)}" style="max-width:220px"/></div>
+      <div class="nav-row"><button class="ghost" id="orgBack">← Back</button><button class="primary" id="orgNext">Save &amp; Build 8-Year Plan →</button></div>
+    </div>
+  `;
+
+  $('addAcct').onclick = () => { o.accounts.push({category:'Banking',institution:'',type:'',balance:'',notes:''}); renderOrganize(); };
+  document.querySelectorAll('.acct-f').forEach(el => el.addEventListener('input', e=>{ o.accounts[e.target.dataset.idx][e.target.dataset.f] = e.target.value; }));
+  document.querySelectorAll('[id="rmAcct"]').forEach(btn => btn.addEventListener('click', e=>{ o.accounts.splice(e.target.dataset.idx,1); renderOrganize(); }));
+  document.querySelectorAll('.ben-f').forEach(el => el.addEventListener('input', e=>{ o.beneficiaries[e.target.dataset.idx][e.target.dataset.f] = e.target.value; }));
+  document.querySelectorAll('.est-f').forEach(el => el.addEventListener('change', e=>{ o.estate[e.target.dataset.idx][e.target.dataset.f] = e.target.value; }));
+
+  $('ctx_trigger').addEventListener('input', e=> ctx.trigger = e.target.value);
+  $('ctx_spouse').addEventListener('change', e=> ctx.spousePartner = e.target.value);
+  $('ctx_relationships').addEventListener('input', e=> ctx.existingRelationships = e.target.value);
+  $('ctx_debt').addEventListener('change', e=> ctx.debtFlag = e.target.value);
+  $('ctx_debtNotes').addEventListener('input', e=> ctx.debtNotes = e.target.value);
+  $('ctx_insSnap').addEventListener('change', e=> ctx.insuranceSnapshot = e.target.value);
+  $('cf_income').addEventListener('input', e=>{ cf.monthlyIncome = e.target.value; renderOrganize(); });
+  $('cf_rate').addEventListener('input', e=>{ cf.savingsRatePct = e.target.value; renderOrganize(); });
+
+  $('orgBack').onclick = () => switchTab('intake');
+  $('orgNext').onclick = async () => {
+    c.consent = $('c_consent').checked; c.advDelivered = $('c_adv').checked; c.advDate = $('c_advDate').value;
+    c.agreementSigned = $('c_agreement').checked; c.agreementDate = $('c_agreementDate').value;
+    c.recordingStored = $('c_recording').checked; c.nextMeeting = $('c_nextMeeting').value;
+    await saveClient();
+    switchTab('plan');
+  };
+}
+
+/* ================= TAB 3: 8-YEAR PLAN ================= */
+function money(v){return '$'+Math.round(Number(v)||0).toLocaleString();}
+function parseMoney(v){return Number(String(v??'').replace(/[^0-9.-]/g,''))||0;}
+function calculateEightYearPlan(){
+  const q=client.eightYearPlan||{}; const rate=(parseFloat(q.returnRate)||0)/100; const dy=(parseFloat(q.dividendYield)||0)/100; const rows=[];
+  let b=parseMoney(q.brokerageStart),r=parseMoney(q.retirementStart),ira=parseMoney(q.iraStart),o=parseMoney(q.otherStart),gold=parseFloat(q.goldStart)||0;
+  for(let n=0;n<8;n++){
+    const year=(parseInt(q.startYear)||new Date().getFullYear())+n;
+    if(n>0){b=b*(1+rate)+parseMoney(q.brokerageAnnual);r=r*(1+rate)+parseMoney(q.retirementAnnual);ira=ira*(1+rate)+parseMoney(q.iraAnnual);o=o*(1+rate)+parseMoney(q.otherAnnual);gold+=parseFloat(q.goldAnnual)||0;}
+    const total=b+r+ira+o; rows.push({year,b,r,ira,o,total,dividends:total*dy,gold});
+  }
+  return rows;
+}
+function importInventoryToPlan(){
+  const q=client.eightYearPlan; let brokerage=0,retirement=0,ira=0,other=0;
+  (client.organize.accounts||[]).forEach(a=>{const v=parseMoney(a.balance),t=(a.type||'').toLowerCase(),cat=(a.category||'').toLowerCase();if(t.includes('ira'))ira+=v;else if(cat.includes('retirement')||t.includes('tsp')||t.includes('401'))retirement+=v;else if(cat.includes('investment')||t.includes('brokerage'))brokerage+=v;else other+=v;});
+  q.brokerageStart=String(Math.round(brokerage));q.retirementStart=String(Math.round(retirement));q.iraStart=String(Math.round(ira));q.otherStart=String(Math.round(other));renderEightYearPlan();showToast('Account balances imported.');
+}
+function renderEightYearPlan(){
+  if(!client.eightYearPlan) client.eightYearPlan=blankClient().eightYearPlan;
+  const q=client.eightYearPlan, rows=calculateEightYearPlan(), first=rows[0]||{}, last=rows[rows.length-1]||{};
+  const annualContrib=parseMoney(q.brokerageAnnual)+parseMoney(q.retirementAnnual)+parseMoney(q.iraAnnual)+parseMoney(q.otherAnnual);
+  const goals=(client.intake.goals||[]).join(', ')||client.intake.otherGoal||q.primaryGoal||'Build long-term financial independence';
+  $('tab-plan').innerHTML=`
+    <div class="plan-editor">
+      <div class="plan-hero"><div class="eyebrow">Key Organize Output</div><h2>Build the Client's 8-Year Plan</h2><p>Convert the current financial snapshot into a clear, measurable roadmap. This same framework can be used for advisory clients and Novate Academy participants.</p></div>
+      <div class="panel"><div class="eyebrow">Starting Point & Contributions</div><h2>Plan Inputs</h2><p class="desc">Import balances from the account inventory, then refine the assumptions with the client.</p>
+        <div class="nav-row" style="margin:0 0 18px;padding:0 0 16px"><span class="desc" style="margin:0">Use the balances entered during Organize.</span><button class="ghost" id="importInventory">Import Account Inventory</button></div>
+        <div class="row3"><div class="field"><label>Starting year</label><input type="number" id="p_startYear" value="${esc(q.startYear)}"></div><div class="field"><label>Expected annual return (%)</label><input type="number" step="0.1" id="p_returnRate" value="${esc(q.returnRate)}"></div><div class="field"><label>Estimated dividend yield (%)</label><input type="number" step="0.1" id="p_dividendYield" value="${esc(q.dividendYield)}"></div></div>
+        <div class="table-scroll"><table class="grid"><tr><th>Account group</th><th>Current balance</th><th>Annual contribution</th></tr>
+          <tr><td>Taxable brokerage</td><td><input type="number" id="p_brokerageStart" value="${esc(q.brokerageStart)}"></td><td><input type="number" id="p_brokerageAnnual" value="${esc(q.brokerageAnnual)}"></td></tr>
+          <tr><td>Employer / military retirement</td><td><input type="number" id="p_retirementStart" value="${esc(q.retirementStart)}"></td><td><input type="number" id="p_retirementAnnual" value="${esc(q.retirementAnnual)}"></td></tr>
+          <tr><td>IRA / Roth IRA</td><td><input type="number" id="p_iraStart" value="${esc(q.iraStart)}"></td><td><input type="number" id="p_iraAnnual" value="${esc(q.iraAnnual)}"></td></tr>
+          <tr><td>Other investments</td><td><input type="number" id="p_otherStart" value="${esc(q.otherStart)}"></td><td><input type="number" id="p_otherAnnual" value="${esc(q.otherAnnual)}"></td></tr>
+        </table></div>
+        <div class="row2"><div class="field"><label>Current gold / hard assets (ounces or units)</label><input type="number" step="0.1" id="p_goldStart" value="${esc(q.goldStart)}"></div><div class="field"><label>Annual additions</label><input type="number" step="0.1" id="p_goldAnnual" value="${esc(q.goldAnnual)}"></div></div>
+      </div>
+      <div class="panel"><div class="eyebrow">Client Goals</div><h2>What the Plan Is Designed to Achieve</h2>
+        <div class="row2"><div class="field"><label>Primary 8-year goal</label><input type="text" id="p_primaryGoal" value="${esc(q.primaryGoal||goals)}"></div><div class="field"><label>Major milestone / life goal</label><input type="text" id="p_milestoneGoal" value="${esc(q.milestoneGoal)}" placeholder="Home purchase, transition, education, semi-retirement..."></div></div>
+        <div class="row2"><div class="field"><label>Target portfolio by year 8</label><input type="number" id="p_targetPortfolio" value="${esc(q.targetPortfolio)}"></div><div class="field"><label>Target annual portfolio income</label><input type="number" id="p_incomeGoal" value="${esc(q.incomeGoal)}"></div></div>
+        <div class="field"><label>Assumptions / advisor notes shown on PDF</label><textarea id="p_assumptionsNote">${esc(q.assumptionsNote)}</textarea></div>
+        <div class="nav-row"><button class="ghost" id="planBack">← Back to Organize</button><div><button class="ghost" id="savePlan">Save Plan</button> <button class="primary" id="exportPlan">Print / Save PDF</button></div></div>
+      </div>
+    </div>
+    <section class="plan-output" id="planOutput">
+      <div class="plan-brand"><div><div class="plan-brand-name">Novate <span>Investments</span></div><div class="eyebrow" style="margin-top:5px">8-Year Financial Plan Snapshot</div></div><div class="plan-meta">CLIENT: ${esc(client.intake.name||'Unnamed Client')}<br>PLAN PERIOD: ${first.year||'—'}-${last.year||'—'}<br>PREPARED: ${new Date().toLocaleDateString()}</div></div>
+      <div class="plan-hero"><h2>${esc(q.primaryGoal||goals)}</h2><p>A current-state snapshot and disciplined eight-year roadmap based on the assumptions documented with the client.</p></div>
+      <div class="metric-grid"><div class="metric"><div class="mk">Current portfolio</div><div class="mv">${money(first.total)}</div></div><div class="metric"><div class="mk">Year 8 projection</div><div class="mv">${money(last.total)}</div></div><div class="metric"><div class="mk">Annual contributions</div><div class="mv">${money(annualContrib)}</div></div><div class="metric"><div class="mk">Year 8 income estimate</div><div class="mv">${money(last.dividends)}</div></div></div>
+      <div class="plan-goals"><div class="plan-goal"><b>Client priorities</b><span>${esc(goals)}</span></div><div class="plan-goal"><b>Major milestone</b><span>${esc(q.milestoneGoal||'To be defined with the client')}</span></div><div class="plan-goal"><b>Target portfolio</b><span>${q.targetPortfolio?money(q.targetPortfolio):'Goal not yet set'}</span></div><div class="plan-goal"><b>Planning assumptions</b><span>${esc(q.assumptionsNote||`${q.returnRate||0}% annual growth assumption; contributions applied annually; results are illustrative.`)}</span></div></div>
+      <div class="plan-table-wrap"><table class="plan-table"><thead><tr><th>Year</th><th>Brokerage</th><th>Retirement</th><th>IRA</th><th>Other</th><th>Dividend est.</th><th>Gold units</th><th>Total portfolio</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.year}</td><td>${money(x.b)}</td><td>${money(x.r)}</td><td>${money(x.ira)}</td><td>${money(x.o)}</td><td>${money(x.dividends)}</td><td>${x.gold.toFixed(1)}</td><td>${money(x.total)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="plan-disclaimer">Illustrative planning projection only. Actual returns, contributions, taxes, inflation, fees, withdrawals, and market conditions will vary. This snapshot should be reviewed and updated at least annually and whenever the client's circumstances materially change.</div>
+    </section>`;
+  const fields=['startYear','returnRate','dividendYield','brokerageStart','brokerageAnnual','retirementStart','retirementAnnual','iraStart','iraAnnual','otherStart','otherAnnual','goldStart','goldAnnual','primaryGoal','milestoneGoal','targetPortfolio','incomeGoal','assumptionsNote'];
+  fields.forEach(f=>{const el=$('p_'+f);if(el)el.addEventListener('input',e=>{q[f]=e.target.value;});});
+  $('importInventory').onclick=importInventoryToPlan;$('planBack').onclick=()=>switchTab('organize');$('savePlan').onclick=async()=>{fields.forEach(f=>{const el=$('p_'+f);if(el)q[f]=el.value;});await saveClient();renderEightYearPlan();};$('exportPlan').onclick=async()=>{fields.forEach(f=>{const el=$('p_'+f);if(el)q[f]=el.value;});await saveClient();renderEightYearPlan();setTimeout(()=>window.print(),200);};
+}
+
+/* ================= TAB 4: PROTECT ================= */
+function renderProtect(){
+  const p = client.protect;
+  const target = (parseFloat(p.monthlyExpenses)||0) * 6;
+  const current = parseFloat(p.currentEmergencyFund)||0;
+  const gap = target - current;
+  const insRows = p.insurance.map((ins,idx)=>`
+    <tr>
+      <td>${esc(ins.type)}</td>
+      <td><select data-idx="${idx}" data-f="hasCoverage" class="ins-f"><option value="">Select…</option><option ${ins.hasCoverage==='Yes'?'selected':''}>Yes</option><option ${ins.hasCoverage==='No'?'selected':''}>No</option><option ${ins.hasCoverage==='Needs review'?'selected':''}>Needs review</option></select></td>
+      <td><input type="text" data-idx="${idx}" data-f="amount" class="ins-f" value="${esc(ins.amount)}" placeholder="Coverage amount"/></td>
+      <td><input type="text" data-idx="${idx}" data-f="notes" class="ins-f" value="${esc(ins.notes)}" placeholder="Notes"/></td>
+    </tr>`).join('');
+
+  $('tab-protect').innerHTML = `
+    <div class="panel">
+      <div class="eyebrow">Step 3 · NFOS Level 3</div>
+      <h2>Protect — Emergency Fund</h2>
+      <div class="row3">
+        <div class="field"><label>Average monthly expenses</label><input type="number" id="pr_expenses" value="${esc(p.monthlyExpenses)}"/></div>
+        <div class="field"><label>Current emergency fund</label><input type="number" id="pr_current" value="${esc(p.currentEmergencyFund)}"/></div>
+        <div class="field"><label>6-month target</label><input type="text" value="$${target.toLocaleString()}" disabled/></div>
+      </div>
+      <div class="ips-summary">
+        <div class="ips-row"><span class="k">Target (6 months expenses)</span><span class="v">$${target.toLocaleString()}</span></div>
+        <div class="ips-row"><span class="k">Current fund</span><span class="v">$${current.toLocaleString()}</span></div>
+        <div class="ips-row"><span class="k">Gap</span><span class="v" style="color:${gap>0?'#8C3B2E':'#435239'}">${gap>0 ? '$'+gap.toLocaleString()+' short' : 'Fully funded'}</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:19px">Insurance Review</h2>
+      <table class="grid">
+        <tr><th>Type</th><th>Has Coverage</th><th>Amount</th><th>Notes</th></tr>
+        ${insRows}
+      </table>
+      <p style="font-size:11.5px;color:var(--ink-soft);font-style:italic">Specific product recommendations route to a licensed insurance producer.</p>
+      <div class="nav-row"><button class="ghost" id="protBack">← Back</button><button class="primary" id="protNext">Save &amp; Continue to Invest →</button></div>
+    </div>
+  `;
+  document.querySelectorAll('.ins-f').forEach(el => el.addEventListener('input', e=>{ p.insurance[e.target.dataset.idx][e.target.dataset.f] = e.target.value; }));
+  $('protBack').onclick = () => switchTab('plan');
+  $('protNext').onclick = async () => {
+    p.monthlyExpenses = $('pr_expenses').value; p.currentEmergencyFund = $('pr_current').value;
+    await saveClient();
+    switchTab('invest');
+  };
+}
+
+/* ================= TAB 4: INVEST ================= */
+function renderInvest(){
+  const inv = client.invest;
+  const i = client.intake;
+  const totalCurrent = inv.buckets.reduce((s,b)=>s+(parseFloat(b.currentAmt)||0),0);
+
+  $('tab-invest').innerHTML = `
+    <div class="panel">
+      <div class="eyebrow">Step 4 · NFOS Level 4</div>
+      <h2>Invest — Wealth Buckets</h2>
+      <div class="ips-summary">
+        <div class="ips-row"><span class="k">Primary objective</span><span class="v">${esc(i.objective||'—')}</span></div>
+        <div class="ips-row"><span class="k">Risk tolerance</span><span class="v">${esc(i.risk||'—')}</span></div>
+        <div class="ips-row"><span class="k">Time horizon</span><span class="v">${esc(i.horizon||'—')}</span></div>
+        <div class="ips-row"><span class="k">Liquidity needs</span><span class="v">${esc(i.liquidity||'—')}</span></div>
+      </div>
+      ${inv.buckets.map((b,idx)=>{
+        const pct = parseFloat(b.targetPct)||0;
+        return `<div class="bucket-card">
+          <div class="bc-head"><span class="bc-name">${esc(b.name)}</span><span class="bc-tag">Bucket ${idx+1}</span></div>
+          <div class="row2">
+            <div class="field" style="margin-bottom:6px"><label>Target %</label><input type="number" data-idx="${idx}" data-f="targetPct" class="bkt-f" value="${esc(b.targetPct)}"/></div>
+            <div class="field" style="margin-bottom:6px"><label>Current amount</label><input type="number" data-idx="${idx}" data-f="currentAmt" class="bkt-f" value="${esc(b.currentAmt)}"/></div>
+          </div>
+          <div class="bucket-bar"><i style="width:${Math.min(pct,100)}%"></i></div>
+        </div>`;
+      }).join('')}
+      <p style="font-size:12.5px;color:var(--ink-soft);margin-top:10px">Current total across buckets: <b>$${totalCurrent.toLocaleString()}</b></p>
+      <div class="nav-row"><button class="ghost" id="invBack">← Back</button><button class="primary" id="invNext">Save &amp; View Plan Summary →</button></div>
+    </div>
+  `;
+  document.querySelectorAll('.bkt-f').forEach(el => el.addEventListener('input', e=>{
+    inv.buckets[e.target.dataset.idx][e.target.dataset.f] = e.target.value; renderInvest();
+  }));
+  $('invBack').onclick = () => switchTab('protect');
+  $('invNext').onclick = async () => { await saveClient(); switchTab('summary'); };
+}
+
+/* ================= TAB 5: SUMMARY ================= */
+function renderSummary(){
+  const i = client.intake, o = client.organize, p = client.protect, inv = client.invest, cf = client.cashflow;
+  const target = (parseFloat(p.monthlyExpenses)||0) * 6;
+  const current = parseFloat(p.currentEmergencyFund)||0;
+  const income = parseFloat(cf.monthlyIncome)||0;
+  const ratePct = parseFloat(cf.savingsRatePct)||0;
+  const savingsAmt = income * (ratePct/100);
+
+  const badges = [];
+  if(i.ageBracket) badges.push(`<span class="badge" style="background:var(--olive)">${AGE_LABELS[i.ageBracket]}</span>`);
+  if(i.family) badges.push(`<span class="badge" style="background:var(--rust)">Family Planner</span>`);
+  if(i.veteran) badges.push(`<span class="badge" style="background:var(--purple)">Veteran / Military</span>`);
+
+  $('tab-summary').innerHTML = `
+    <div class="panel">
+      <div class="eyebrow">Novate Financial Plan</div>
+      <h2>${esc(i.name || 'Unnamed Client')}</h2>
+      <div class="badge-row">${badges.join('')}</div>
+
+      <div class="summary-block">
+        <h3>Assess</h3>
+        <div class="ips-summary">
+          <div class="ips-row"><span class="k">Objective</span><span class="v">${esc(i.objective||'—')}</span></div>
+          <div class="ips-row"><span class="k">Risk tolerance</span><span class="v">${esc(i.risk||'—')}</span></div>
+          <div class="ips-row"><span class="k">Time horizon</span><span class="v">${esc(i.horizon||'—')}</span></div>
+          <div class="ips-row"><span class="k">Liquidity needs</span><span class="v">${esc(i.liquidity||'—')}</span></div>
+          <div class="ips-row"><span class="k">Goals</span><span class="v">${esc((i.goals||[]).join(', ') || i.otherGoal || '—')}</span></div>
+        </div>
+      </div>
+
+      <div class="summary-block">
+        <h3>Organize — Context</h3>
+        <div class="ips-summary">
+          <div class="ips-row"><span class="k">Prompted now by</span><span class="v">${esc(o.context.trigger||'—')}</span></div>
+          <div class="ips-row"><span class="k">Spouse/partner</span><span class="v">${esc(o.context.spousePartner||'—')}</span></div>
+          <div class="ips-row"><span class="k">Existing relationships</span><span class="v">${esc(o.context.existingRelationships||'—')}</span></div>
+          <div class="ips-row"><span class="k">Debt flag</span><span class="v">${esc(o.context.debtFlag||'—')}</span></div>
+        </div>
+        <p style="font-size:13px">${o.accounts.length} account(s) on file. Compliance: ADV ${o.compliance.advDelivered?'delivered':'pending'}, Agreement ${o.compliance.agreementSigned?'signed':'pending'}.</p>
+      </div>
+
+      <div class="summary-block">
+        <h3>Savings Rate — Pay Yourself First</h3>
+        <div class="ips-summary">
+          <div class="ips-row"><span class="k">Monthly take-home income</span><span class="v">$${income.toLocaleString()}</span></div>
+          <div class="ips-row"><span class="k">Target savings rate</span><span class="v">${ratePct}%</span></div>
+          <div class="ips-row"><span class="k">Automated savings / month</span><span class="v">$${savingsAmt.toLocaleString(undefined,{maximumFractionDigits:0})}</span></div>
+          <div class="ips-row"><span class="k">Freely spendable / month</span><span class="v">$${(income-savingsAmt).toLocaleString(undefined,{maximumFractionDigits:0})}</span></div>
+        </div>
+      </div>
+
+      <div class="summary-block">
+        <h3>8-Year Plan</h3>
+        <p style="font-size:13px">Projected year-8 portfolio: <b>${money((calculateEightYearPlan().slice(-1)[0]||{}).total)}</b>. Primary goal: ${esc(client.eightYearPlan?.primaryGoal||'—')}.</p>
+      </div>
+
+      <div class="summary-block">
+        <h3>Protect</h3>
+        <p style="font-size:13px">Emergency fund: $${current.toLocaleString()} of $${target.toLocaleString()} target (6 months expenses).</p>
+      </div>
+
+      <div class="summary-block">
+        <h3>Invest</h3>
+        <p style="font-size:13px">${inv.buckets.filter(b=>parseFloat(b.currentAmt)>0).length} of 6 buckets funded.</p>
+      </div>
+
+      <div class="nav-row"><button class="ghost" id="sumBack">← Back to Invest</button><button class="primary" onclick="window.print()">Print / Export Plan</button></div>
+    </div>
+  `;
+  $('sumBack').onclick = () => switchTab('invest');
+}
+
+/* ================= INIT ================= */
+function renderAll(){
+  updateMeta();
+  renderIntake();
+  switchTab('intake');
+}
+document.getElementById('newClientBtn').onclick = () => { client = blankClient(); renderAll(); };
+document.getElementById('printBtn').onclick = () => { if(!client){ showToast('Load a client first.'); return; } switchTab('plan'); setTimeout(()=>window.print(), 300); };
+document.getElementById('savedToggle').onclick = () => document.getElementById('savedList').classList.toggle('open');
+
+async function loadRequestedClient(){
+  const id = new URLSearchParams(location.search).get('client');
+  if(!id){ renderIntake(); refreshSavedList(); return; }
+  const rec = allPortalRecords()[id];
+  if(!rec){ renderIntake(); refreshSavedList(); showToast('Client record not found.'); return; }
+  client = assessmentToClient(rec); currentId = id; renderAll(); switchTab('organize'); refreshSavedList();
+}
+loadRequestedClient();
+</script>
+</body>
+</html>

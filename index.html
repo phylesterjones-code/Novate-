@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novate Investments | Financial Planning Built Around Your Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#F2F5F9; --ink-soft:#8B9AAD; --paper:#0A0B0E; --paper-2:#161A21;
+    --card:#12151B; --olive:#2F6DFF; --olive-dark:#1F52CC; --brass:#5B9DFF;
+    --brass-soft:#25457A; --rust:#C06450; --steel:#6C8CAE; --purple:#9370D8; --line:rgba(255,255,255,0.12);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  .hide{display:none !important;}
+
+  /* MOCKUP CHROME */
+  .mockup-bar{
+    background:#05060A;color:#7FA8FF;font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;text-align:center;padding:7px;border-bottom:1px solid rgba(255,255,255,.08);
+  }
+
+
+  nav{
+    display:flex;justify-content:space-between;align-items:center;padding:18px 32px;
+    border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:20;flex-wrap:wrap;gap:14px;
+  }
+  .logo{font-family:'Fraunces',serif;font-weight:600;font-size:19px;}
+  .logo span{color:var(--brass);}
+  .navlinks{display:flex;gap:26px;align-items:center;font-size:13px;font-weight:500;}
+  .navlinks a{cursor:pointer;padding-bottom:3px;border-bottom:2px solid transparent;}
+  .navlinks a.active{border-bottom-color:var(--brass);color:var(--ink);}
+  .nav-cta{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;
+    background:var(--olive);color:#fff;padding:10px 18px;border-radius:2px;cursor:pointer;border:none;
+  }
+
+  /* SHARED PAGE ELEMENTS */
+  .section{max-width:1320px;margin:0 auto;padding:60px 40px;}
+  .section.tight{padding-top:30px;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--brass);text-transform:uppercase;margin-bottom:14px;}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:42px;line-height:1.12;margin:0 0 18px;}
+  h2{font-family:'Fraunces',serif;font-weight:600;font-size:30px;margin:0 0 14px;}
+  p.lead{color:var(--ink-soft);font-size:16px;line-height:1.65;max-width:600px;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:1px;text-transform:uppercase;
+    padding:13px 26px;border-radius:2px;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink);display:inline-block;
+  }
+  .btn.primary{background:var(--olive);border-color:var(--olive);color:#fff;}
+  .btn.primary:hover{background:var(--olive-dark);}
+
+  footer{text-align:center;padding:30px;font-size:11.5px;color:var(--ink-soft);border-top:1px solid var(--line);margin-top:20px;}
+
+  /* HOME */
+  .hero{text-align:center;padding:76px 24px 40px;max-width:900px;margin:0 auto;}
+  .hero h1{font-size:46px;}
+  .hero p.lead{margin:0 auto 30px;}
+  .trust-bar{
+    display:flex;justify-content:center;gap:34px;flex-wrap:wrap;padding:20px 24px 60px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--ink-soft);text-transform:uppercase;
+  }
+  .value-grid{display:grid;grid-template-columns:1fr;gap:20px;}
+  @media(min-width:760px){.value-grid{grid-template-columns:repeat(3,1fr);}}
+  .value-card{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:26px;}
+  .value-card .vc-num{font-family:'IBM Plex Mono',monospace;color:var(--brass);font-size:12px;margin-bottom:10px;}
+  .value-card h3{font-family:'Fraunces',serif;font-weight:600;font-size:19px;margin:0 0 8px;}
+  .value-card p{color:var(--ink-soft);font-size:13.5px;line-height:1.55;margin:0;}
+
+  .rail-wrap{max-width:1100px;margin:20px auto 0;padding:0 24px;}
+  .rail{display:flex;align-items:flex-start;gap:0;}
+  .rail-step{flex:1;text-align:center;position:relative;padding:0 6px;}
+  .rail-step .dot{width:32px;height:32px;border-radius:50%;background:var(--card);border:2px solid var(--brass);color:var(--brass);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:'IBM Plex Mono',monospace;font-size:12px;position:relative;z-index:2;}
+  .rail-step::before{content:'';position:absolute;top:16px;left:-50%;width:100%;height:2px;background:var(--brass-soft);z-index:1;}
+  .rail-step:first-child::before{display:none;}
+  .rail-step .lbl{font-size:12.5px;font-weight:600;}
+  .rail-step .sub{font-size:11px;color:var(--ink-soft);margin-top:2px;}
+  @media(max-width:700px){.rail{flex-direction:column;gap:16px;} .rail-step::before{display:none;} .rail-step{display:flex;align-items:center;gap:12px;text-align:left;} .rail-step .dot{margin:0;}}
+
+  .quote-block{background:var(--ink);color:var(--paper);border-radius:2px;padding:44px 36px;text-align:center;margin:60px auto 0;max-width:800px;}
+  .quote-block blockquote{font-family:'Fraunces',serif;font-size:20px;font-style:italic;line-height:1.5;margin:0 0 14px;}
+  .quote-block .attr{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--brass-soft);text-transform:uppercase;}
+
+  .closing-cta{text-align:center;padding:60px 24px;}
+
+  /* ABOUT */
+  .about-hero{display:grid;grid-template-columns:1fr;gap:34px;align-items:center;}
+  @media(min-width:760px){.about-hero{grid-template-columns:200px 1fr;}}
+  .about-photo img{width:100%;max-width:200px;}
+  .cred-list{display:flex;flex-direction:column;gap:12px;}
+  .avatar{
+    width:180px;height:180px;border-radius:2px;background:linear-gradient(135deg,var(--olive),var(--steel));
+    display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Fraunces',serif;font-size:52px;
+    margin:0 auto;
+  }
+  .cred-list{display:flex;flex-direction:column;gap:12px;margin-top:24px;}
+  .cred-item{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;}
+  .cred-item .cmark{color:var(--brass);font-family:'IBM Plex Mono',monospace;}
+  .about-body p{color:var(--ink-soft);font-size:14.5px;line-height:1.75;margin:0 0 16px;}
+  .pillars{display:grid;grid-template-columns:1fr;gap:16px;margin-top:10px;}
+  @media(min-width:700px){.pillars{grid-template-columns:1fr 1fr;}}
+  .pillar{border-left:3px solid var(--brass);padding:4px 0 4px 16px;}
+  .pillar h4{font-family:'Fraunces',serif;font-size:17px;margin:0 0 5px;}
+  .pillar p{font-size:13px;color:var(--ink-soft);margin:0;line-height:1.55;}
+
+  /* SERVICES / SEGMENTS */
+  .segment-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:10px;}
+  @media(min-width:700px){.segment-grid{grid-template-columns:1fr 1fr;}}
+  .seg-card{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:24px;border-top:4px solid var(--olive);}
+  .seg-card h3{font-family:'Fraunces',serif;font-size:19px;margin:0 0 8px;}
+  .seg-card .tagline{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1px;color:var(--ink-soft);text-transform:uppercase;margin-bottom:12px;}
+  .seg-card p{font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin:0 0 12px;}
+  .seg-card ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink-soft);line-height:1.8;}
+  .overlay-note{
+    background:var(--paper-2);border:1px dashed var(--line);border-radius:2px;padding:18px 20px;margin-top:24px;font-size:13.5px;color:var(--ink-soft);
+  }
+
+  /* ACADEMY */
+  .eligibility-banner{
+    background:var(--paper-2);border:1px solid var(--line);border-left:4px solid var(--olive);border-radius:2px;
+    padding:18px 20px;margin:20px 0 30px;font-size:13.5px;line-height:1.6;
+  }
+  .eligibility-banner b{color:var(--ink);}
+  .article-grid{display:grid;grid-template-columns:1fr;gap:18px;}
+  @media(min-width:700px){.article-grid{grid-template-columns:1fr 1fr;}}
+  .article-card{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:22px;cursor:pointer;transition:border-color .15s;}
+  .article-card:hover{border-color:var(--brass);}
+  .article-card .ac-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--brass);margin-bottom:10px;}
+  .article-card h3{font-family:'Fraunces',serif;font-size:18px;margin:0 0 8px;}
+  .article-card p{font-size:13px;color:var(--ink-soft);line-height:1.55;margin:0;}
+
+  .article-modal-overlay{position:fixed;inset:0;background:rgba(5,6,10,0.72);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto;}
+  .article-modal{background:var(--card);border:1px solid var(--line);border-radius:4px;max-width:680px;width:100%;padding:36px 32px;position:relative;}
+  .article-modal .am-close{position:absolute;top:18px;right:20px;background:none;border:none;color:var(--ink-soft);font-size:20px;cursor:pointer;font-family:'IBM Plex Mono',monospace;}
+  .article-modal .am-tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--brass);margin-bottom:10px;}
+  .article-modal h2{font-family:'Fraunces',serif;font-size:26px;margin:0 0 18px;}
+  .article-modal p{font-size:14.5px;line-height:1.75;color:var(--ink);margin:0 0 16px;}
+  .article-modal .am-note{font-size:12px;color:var(--ink-soft);font-style:italic;border-top:1px solid var(--line);padding-top:14px;margin-top:10px;}
+  .academy-signup{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:26px;margin-top:36px;text-align:center;}
+  .academy-signup input{max-width:320px;display:inline-block;margin-right:10px;}
+
+  /* ASSESSMENT (ported from the segmentation intake) */
+  .assess-panel{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:30px 26px;max-width:760px;margin:0 auto;}
+  .ribbon{display:flex;gap:4px;margin-bottom:26px;max-width:760px;margin-left:auto;margin-right:auto;}
+  .ribbon .rseg{flex:1;height:7px;background:var(--paper-2);border-radius:1px;position:relative;overflow:hidden;}
+  .ribbon .rseg.done{background:var(--olive);}
+  .ribbon .rseg.current::after{content:'';position:absolute;inset:0;background:var(--brass);animation:ribbonPulse 1.8s ease-in-out infinite;}
+  @keyframes ribbonPulse{0%,100%{opacity:.35}50%{opacity:.85}}
+  .req{color:var(--rust);margin-left:3px;}
+  .row2{display:grid;grid-template-columns:1fr;gap:16px;}
+  @media(min-width:520px){.row2{grid-template-columns:1fr 1fr;}}
+  .toggle-card{border:1px solid var(--line);border-radius:2px;padding:16px;margin-bottom:14px;cursor:pointer;background:var(--paper-2);transition:border-color .15s,background .15s;}
+  .toggle-card.on{border-color:var(--olive);background:var(--brass-soft);}
+  .toggle-card .th{display:flex;justify-content:space-between;align-items:center;}
+  .toggle-card .tt{font-weight:600;font-size:14.5px;}
+  .toggle-card .tdesc{font-size:12.5px;color:var(--ink-soft);margin-top:3px;}
+  .aswitch{width:38px;height:22px;border-radius:11px;background:var(--paper);position:relative;flex-shrink:0;transition:background .2s;}
+  .aswitch::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s;}
+  .toggle-card.on .aswitch{background:var(--olive);}
+  .toggle-card.on .aswitch::after{left:18px;}
+  .subblock{border-left:2px solid var(--brass);padding:16px 0 4px 18px;margin:6px 0 18px 8px;display:none;}
+  .subblock.open{display:block;}
+  .subblock .sb-label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.5px;color:var(--brass);text-transform:uppercase;margin-bottom:12px;}
+  .choice-grid{display:grid;grid-template-columns:1fr;gap:8px;}
+  @media(min-width:520px){.choice-grid.cols-2{grid-template-columns:1fr 1fr;}}
+  .achoice{border:1px solid var(--line);border-radius:2px;padding:11px 13px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;background:var(--paper-2);}
+  .achoice.selected{border-color:var(--olive);background:var(--brass-soft);}
+  .achoice input{margin-top:2px;accent-color:var(--olive);}
+  .achoice b{display:block;font-weight:600;font-size:13.5px;}
+  .achoice span.d{color:var(--ink-soft);font-size:12px;}
+  .nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);}
+  .assess-badges{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px;}
+  .assess-badge{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:6px 13px;border-radius:16px;color:#fff;}
+  .venn-wrap{display:flex;justify-content:center;margin:10px 0 26px;}
+  .venn-legend{display:flex;justify-content:center;gap:18px;margin-top:10px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-soft);}
+  .venn-legend .vdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;}
+  .assess-result{border:1px solid var(--line);border-radius:2px;padding:20px;margin-bottom:16px;background:var(--paper-2);}
+  .assess-result h4{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--brass);margin:0 0 10px;}
+  .assess-result p{font-size:13.5px;line-height:1.6;margin:0 0 8px;}
+  .tier-line{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line);}
+  .tier-line:last-child{border-bottom:none;}
+  .tier-line .k{color:var(--ink-soft);}
+  .tier-line .v{font-weight:600;}
+
+  /* NFOS FRAMEWORK INTRO */
+  .nfos-tagline{font-family:'Fraunces',serif;font-style:italic;font-size:19px;text-align:center;color:var(--ink);margin:0 0 6px;}
+  .nfos-subline{text-align:center;color:var(--ink-soft);font-size:13.5px;margin:0 0 28px;}
+  .pyramid{display:flex;flex-direction:column;gap:6px;max-width:420px;margin:0 auto 28px;}
+  .pyramid-level{
+    border:1px solid var(--line);border-radius:2px;padding:12px 16px;background:var(--paper-2);
+    display:flex;align-items:center;gap:12px;position:relative;
+  }
+  .pyramid-level.current{border-color:var(--olive);background:var(--brass-soft);}
+  .pyramid-level .pl-num{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--brass);min-width:20px;}
+  .pyramid-level .pl-body b{display:block;font-size:14px;letter-spacing:.5px;}
+  .pyramid-level .pl-body span{font-size:12px;color:var(--ink-soft);}
+  .pyramid-level .pl-tag{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--olive);}
+  .pyramid-arrow{text-align:center;color:var(--line);font-size:12px;margin:-2px 0;}
+
+  /* WHO WE SERVE */
+  .fit-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:24px;}
+  @media(min-width:760px){.fit-grid{grid-template-columns:1.15fr .85fr;}}
+  .fit-card{background:var(--card);border:1px solid var(--line);padding:28px;border-radius:2px;}
+  .fit-card.featured{border-top:4px solid var(--purple);}
+  .fit-card h3{font-family:'Fraunces',serif;font-size:22px;margin:0 0 10px;}
+  .fit-card p,.fit-card li{color:var(--ink-soft);font-size:13.5px;line-height:1.65;}
+  .fit-card ul{margin:14px 0 0;padding-left:20px;}
+  .minimum-band{display:grid;grid-template-columns:1fr;gap:18px;background:linear-gradient(135deg,var(--paper-2),var(--card));border:1px solid var(--line);padding:30px;margin-top:28px;}
+  @media(min-width:760px){.minimum-band{grid-template-columns:1fr 1fr;align-items:center;}}
+  .minimum-amount{font-family:'Fraunces',serif;font-size:42px;color:var(--brass);margin:4px 0;}
+  .pathway-steps{display:grid;gap:10px;margin-top:16px;}
+  .pathway-step{display:flex;gap:12px;align-items:flex-start;padding:12px;background:var(--paper);border:1px solid var(--line);}
+  .pathway-step b{font-family:'IBM Plex Mono',monospace;color:var(--brass);font-size:11px;min-width:24px;}
+  .qualification-box{border:1px solid var(--line);border-left:4px solid var(--olive);padding:20px;background:var(--paper-2);margin:16px 0;}
+  .qualification-box.academy{border-left-color:var(--brass);}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr;gap:30px;}
+  @media(min-width:760px){.contact-grid{grid-template-columns:1fr 1fr;}}
+  .contact-card{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:26px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px;}
+  input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:2px;background:var(--paper);font-family:'Inter',sans-serif;font-size:13.5px;color:var(--ink);}
+  .info-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px;}
+  .info-row:last-child{border-bottom:none;}
+  .info-row .ik{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1px;color:var(--brass);text-transform:uppercase;min-width:90px;}
+
+  /* LOGO ANIMATION (converted from Claude Design export — Market/dark variant) */
+  .novate-anim{width:100%;max-width:640px;margin:0 auto 34px;border-radius:6px;overflow:hidden;
+    box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 70px -30px rgba(47,109,255,.25);background:#05060A;
+    --acc:var(--olive);--na-grid:rgba(255,255,255,.06);--na-tk:rgba(255,255,255,.16);}
+  .na-stage{position:relative;width:100%;aspect-ratio:720/405;animation:stageFade 8s both infinite;}
+  .na-ticker{position:absolute;top:18px;left:0;right:0;overflow:hidden;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:var(--na-tk);}
+  .na-ticker-track{display:inline-flex;white-space:nowrap;animation:tickerScroll 26s linear infinite;}
+  .na-ticker-track span{padding-right:44px;}
+  .na-candles{position:absolute;left:52px;right:52px;bottom:50px;height:150px;display:flex;align-items:flex-end;gap:8px;opacity:.9;}
+  .na-candle{flex:1;border-radius:2px 2px 0 0;transform-origin:bottom;transform:scaleY(0);animation:candleRise 8s both infinite;}
+  .na-svg{position:absolute;inset:0;width:100%;height:100%;}
+  .na-line{animation:drawStroke 8s both infinite;filter:drop-shadow(0 0 7px var(--acc));}
+  .na-piece-main{animation:pieceMain 8s both infinite;}
+  .na-piece-top{animation:pieceTop 8s both infinite;}
+  .na-piece-bottom{animation:pieceBottom 8s both infinite;}
+  .na-word{position:absolute;left:0;right:0;top:calc(50% + 18px);text-align:center;animation:wordIn 8s both infinite;}
+  .na-brand{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:25px;letter-spacing:.14em;color:var(--ink);
+    text-shadow:0 2px 16px rgba(5,6,10,.95),0 0 6px rgba(5,6,10,.9);}
+  .na-sub-wrap{display:inline-block;margin-top:9px;}
+  .na-sub{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.35em;color:var(--acc);padding-left:.35em;
+    text-shadow:0 1px 12px rgba(5,6,10,1),0 0 6px rgba(5,6,10,1);}
+  .na-underline{height:2px;background:var(--acc);margin-top:8px;transform:scaleX(0);transform-origin:center;animation:underIn 8s both infinite;}
+
+  @keyframes stageFade{0%{opacity:0}4%{opacity:1}88%{opacity:1}97%{opacity:0}100%{opacity:0}}
+  @keyframes drawStroke{0%{stroke-dashoffset:820}9%{stroke-dashoffset:820}41%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+  @keyframes pieceMain{0%{opacity:0;transform:translate(-128px,16px)}34%{opacity:0;transform:translate(-128px,16px)}47%{opacity:1;transform:translate(4px,-2px)}51%{transform:translate(0,0)}100%{opacity:1;transform:translate(0,0)}}
+  @keyframes pieceTop{0%{opacity:0;transform:translate(44px,-118px)}37%{opacity:0;transform:translate(44px,-118px)}49%{opacity:1;transform:translate(-4px,6px)}53%{transform:translate(0,0)}100%{opacity:1;transform:translate(0,0)}}
+  @keyframes pieceBottom{0%{opacity:0;transform:translate(-16px,118px)}40%{opacity:0;transform:translate(-16px,118px)}52%{opacity:1;transform:translate(3px,-5px)}56%{transform:translate(0,0)}100%{opacity:1;transform:translate(0,0)}}
+  @keyframes wordIn{0%{opacity:0;transform:translateY(14px)}55%{opacity:0;transform:translateY(14px)}67%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}
+  @keyframes underIn{0%{transform:scaleX(0)}63%{transform:scaleX(0)}76%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+  @keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes candleRise{0%{transform:scaleY(0)}17%{transform:scaleY(0)}40%{transform:scaleY(1)}100%{transform:scaleY(1)}}
+</style>
+</head>
+<body>
+
+
+<nav>
+  <div class="logo" id="logoText">Novate <span>Investments</span></div>
+  <div class="navlinks">
+    <a data-page="home" class="active">Home</a>
+    <a data-page="about">About</a>
+    <a data-page="services">How It Works &amp; Who We Serve</a>
+    <a data-page="academy">Novate Academy</a>
+    <a href="portal.html">Client Portal</a>
+    <a data-page="contact">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="goto('assessment')">Start Assessment</button>
+</nav>
+
+<div id="page-home"></div>
+<div id="page-about" class="hide"></div>
+<div id="page-services" class="hide"></div>
+<div id="page-who" class="hide"></div>
+<div id="page-academy" class="hide"></div>
+<div id="page-client" class="hide"></div>
+<div id="page-assessment" class="hide"></div>
+<div id="page-contact" class="hide"></div>
+
+<footer id="footerText">© <span id="yr"></span> Novate Investments, LLC. Website preview for informational purposes. Advisory services are not offered until all required registrations and agreements are complete.</footer>
+
+<script>
+/* ============ PAGE CONTENT ============ */
+document.getElementById('page-home').innerHTML = `
+  <div class="hero">
+    <div class="novate-anim">
+      <div class="na-stage">
+        <div class="na-ticker">
+          <div class="na-ticker-track">
+            <span>NVT&nbsp;▲&nbsp;148.20&nbsp;&nbsp;&nbsp;COMPND&nbsp;8.4%&nbsp;&nbsp;&nbsp;S&amp;P&nbsp;▲&nbsp;4,912.7&nbsp;&nbsp;&nbsp;TSY&nbsp;4.21%&nbsp;&nbsp;&nbsp;AUM&nbsp;▲&nbsp;3.6%&nbsp;&nbsp;&nbsp;ALPHA&nbsp;+2.7%&nbsp;&nbsp;&nbsp;NVT&nbsp;▲&nbsp;149.05&nbsp;&nbsp;&nbsp;VOL&nbsp;1.2M&nbsp;&nbsp;&nbsp;</span>
+            <span>NVT&nbsp;▲&nbsp;148.20&nbsp;&nbsp;&nbsp;COMPND&nbsp;8.4%&nbsp;&nbsp;&nbsp;S&amp;P&nbsp;▲&nbsp;4,912.7&nbsp;&nbsp;&nbsp;TSY&nbsp;4.21%&nbsp;&nbsp;&nbsp;AUM&nbsp;▲&nbsp;3.6%&nbsp;&nbsp;&nbsp;ALPHA&nbsp;+2.7%&nbsp;&nbsp;&nbsp;NVT&nbsp;▲&nbsp;149.05&nbsp;&nbsp;&nbsp;VOL&nbsp;1.2M&nbsp;&nbsp;&nbsp;</span>
+          </div>
+        </div>
+        <div class="na-candles">
+          <div class="na-candle" style="height:24px;background:var(--acc);animation-delay:0ms"></div>
+          <div class="na-candle" style="height:30px;background:var(--acc);animation-delay:42ms"></div>
+          <div class="na-candle" style="height:26px;background:rgba(255,255,255,.18);animation-delay:84ms"></div>
+          <div class="na-candle" style="height:38px;background:var(--acc);animation-delay:126ms"></div>
+          <div class="na-candle" style="height:44px;background:var(--acc);animation-delay:168ms"></div>
+          <div class="na-candle" style="height:40px;background:rgba(255,255,255,.18);animation-delay:210ms"></div>
+          <div class="na-candle" style="height:52px;background:var(--acc);animation-delay:252ms"></div>
+          <div class="na-candle" style="height:62px;background:var(--acc);animation-delay:294ms"></div>
+          <div class="na-candle" style="height:56px;background:rgba(255,255,255,.18);animation-delay:336ms"></div>
+          <div class="na-candle" style="height:70px;background:var(--acc);animation-delay:378ms"></div>
+          <div class="na-candle" style="height:66px;background:rgba(255,255,255,.18);animation-delay:420ms"></div>
+          <div class="na-candle" style="height:82px;background:var(--acc);animation-delay:462ms"></div>
+          <div class="na-candle" style="height:76px;background:rgba(255,255,255,.18);animation-delay:504ms"></div>
+          <div class="na-candle" style="height:92px;background:var(--acc);animation-delay:546ms"></div>
+          <div class="na-candle" style="height:84px;background:rgba(255,255,255,.18);animation-delay:588ms"></div>
+          <div class="na-candle" style="height:102px;background:var(--acc);animation-delay:630ms"></div>
+          <div class="na-candle" style="height:96px;background:rgba(255,255,255,.18);animation-delay:672ms"></div>
+          <div class="na-candle" style="height:114px;background:var(--acc);animation-delay:714ms"></div>
+          <div class="na-candle" style="height:122px;background:var(--acc);animation-delay:756ms"></div>
+        </div>
+        <svg viewBox="0 0 720 405" class="na-svg">
+          <line x1="46" y1="346" x2="674" y2="346" stroke="var(--na-grid)" stroke-width="1"/>
+          <path d="M58,306 C190,296 278,232 372,196 S552,116 660,84" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="820" class="na-line"/>
+          <g transform="translate(287,36) scale(0.56)">
+            <g class="na-piece-main"><polygon points="88.2,36.2 169.6,212.5 219.3,88.2 260,102.9 168.4,323.3 90.4,147 39.6,271.3 0,257.7 88.2,37.3" fill="var(--acc)"/></g>
+            <g class="na-piece-top"><polygon points="93.8,0 218.2,49.7 169.6,168.4 92.7,1.1" fill="var(--acc)"/></g>
+            <g class="na-piece-bottom"><polygon points="89.3,170.7 166.2,343.7 39.6,293.9 88.2,171.8" fill="var(--acc)"/></g>
+          </g>
+        </svg>
+        <div class="na-word">
+          <div class="na-brand">NOVATE INVESTMENTS</div>
+          <div class="na-sub-wrap">
+            <div class="na-sub">FINANCIAL PLANNING • INVESTMENT MANAGEMENT</div>
+            <div class="na-underline"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="eyebrow">A disciplined financial operating system</div>
+    <h1>Guidance built around your life.</h1>
+    <p class="lead">Your assessment shapes everything that follows — the resources you receive, the plan we build, and the conversation we have. No generic portfolios, no cookie-cutter advice.</p>
+    <button class="btn primary" onclick="goto('assessment')">Start Your Assessment</button>
+  </div>
+
+  <div class="trust-bar">
+    <span>Series 65 Licensed</span><span>Fiduciary Standard</span><span>Remote-First</span><span>Veteran-Owned</span>
+  </div>
+
+  <div class="section tight">
+    <div class="value-grid">
+      <div class="value-card"><div class="vc-num">01</div><h3>You start with an assessment</h3><p>A short questionnaire on your goals, risk tolerance, and life stage — not a sales call.</p></div>
+      <div class="value-card"><div class="vc-num">02</div><h3>You get matched instantly</h3><p>Your answers determine which resources and recommendations make sense for you specifically.</p></div>
+      <div class="value-card"><div class="vc-num">03</div><h3>We build the plan together</h3><p>A real conversation, grounded in your actual numbers — reviewed and signed off personally.</p></div>
+    </div>
+  </div>
+
+  <div class="section tight">
+    <div class="eyebrow" style="text-align:center">The Process</div>
+    <h2 style="text-align:center">From first click to first plan</h2>
+    <div class="rail-wrap">
+      <div class="rail">
+        <div class="rail-step"><div class="dot">1</div><div class="lbl">Assessment</div><div class="sub">5 minutes online</div></div>
+        <div class="rail-step"><div class="dot">2</div><div class="lbl">Matched Resources</div><div class="sub">Sent immediately</div></div>
+        <div class="rail-step"><div class="dot">3</div><div class="lbl">Consultation</div><div class="sub">Book a time that works</div></div>
+        <div class="rail-step"><div class="dot">4</div><div class="lbl">Your Plan</div><div class="sub">Reviewed personally</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section tight">
+    <div class="quote-block">
+      <blockquote>"I wanted a firm that treated my situation as specific — not just another account to manage."</blockquote>
+      <div class="attr">— Sample client reflection, for illustration</div>
+    </div>
+  </div>
+
+  <div class="closing-cta">
+    <h2>Ready to see where you land?</h2>
+    <p class="lead" style="margin:0 auto 22px">Takes about five minutes. No obligation, no pressure.</p>
+    <button class="btn primary" onclick="goto('assessment')">Start Your Assessment</button>
+  </div>
+`;
+
+document.getElementById('page-about').innerHTML = `
+  <div class="section">
+    <div class="eyebrow">About the Firm</div>
+    <div class="about-hero">
+      <div class="about-photo"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEBLAEsAAD/4Q/+RXhpZgAATU0AKgAAAAgABQEaAAUAAAABAAAASgEbAAUAAAABAAAAUgEoAAMAAAABAAIAAAITAAMAAAABAAEAAIdpAAQAAAABAAAAWgAAAAAAAAEsAAAAAQAAASwAAAABAAeQAAAHAAAABDAyMjGRAQAHAAAABAECAwCgAAAHAAAABDAxMDCgAQADAAAAAQABAACgAgAEAAAAAQAACWCgAwAEAAAAAQAAC7ikBgADAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" alt="Phylester Jones" style="width:180px;height:auto;border-radius:2px;display:block;margin:0 auto;box-shadow:0 0 0 1px rgba(255,255,255,.1)"/></div>
+      <div class="cred-list" style="margin-top:0;justify-content:center">
+          <div class="cred-item"><span class="cmark">·</span> Series 65 Licensed Investment Adviser Representative</div>
+          <div class="cred-item"><span class="cmark">·</span> BA Economics, California State University, Sacramento</div>
+          <div class="cred-item"><span class="cmark">·</span> Wharton School — Business Acumen for Executives (2025)</div>
+          <div class="cred-item"><span class="cmark">·</span> Army National Guard Infantry Officer — 12+ years</div>
+          <div class="cred-item"><span class="cmark">·</span> Joint Exercise Planner, USNORTHCOM</div>
+          <div class="cred-item"><span class="cmark">·</span> Prior financial services experience, Northwestern Mutual</div>
+      </div>
+    </div>
+    <div class="about-body" style="margin-top:34px;max-width:760px">
+        <h2>Meet Phylester Jones</h2>
+        <p>Phylester Jones is an Army National Guard Infantry officer with more than twelve years of leadership experience — from coordinating security operations at the U.S. Embassy in Baghdad, to planning large-scale homeland defense exercises at USNORTHCOM that integrate military, federal, state, tribal, and local agencies. That career has been built on a single discipline: planning complex operations where the plan has to survive contact with reality.</p>
+        <p>Alongside military service, Phylester built a foundation in financial services — as a licensed insurance and financial representative with Northwestern Mutual, in commercial real estate investment operations, and as an independent investor focused on long-term, dividend-growth strategies grounded in fundamental analysis. He holds a BA in Economics from California State University, Sacramento, completed the Wharton School's Business Acumen for Executives program, and is a Series 65 licensed investment adviser representative.</p>
+        <p>Novate Investments was founded on the conviction that most people don't need a better stock tip — they need a better financial operating system. Advice here is built around who a client actually is: their age, their family, their service history, and their real financial position.</p>
+    </div>
+  </div>
+  <div class="section tight">
+    <div class="eyebrow">Approach</div>
+    <h2>What guides the work</h2>
+    <div class="pillars">
+      <div class="pillar"><h4>Assess first, recommend second</h4><p>No plan gets built until the full picture — goals, risk tolerance, time horizon, obligations — is on the table.</p></div>
+      <div class="pillar"><h4>Fiduciary by standard, not slogan</h4><p>Recommendations are made in the client's interest, full stop — and reviewed personally before they go out.</p></div>
+      <div class="pillar"><h4>Built for real life</h4><p>Families, service members, and career-stage transitions all change what "good advice" looks like — the process accounts for that.</p></div>
+      <div class="pillar"><h4>Remote, but not distant</h4><p>A digital-first process doesn't mean an impersonal one — every plan gets a real conversation before it's final.</p></div>
+    </div>
+  </div>
+`;
+
+document.getElementById('page-services').innerHTML = `
+  <div class="section">
+    <div class="eyebrow">How It Works</div>
+    <h2>One assessment, several overlapping paths</h2>
+    <p class="lead">Age, family situation, and military service can all apply at once — the assessment accounts for that instead of forcing a single category.</p>
+    <div class="segment-grid">
+      <div class="seg-card" style="border-top-color:#D9A855">
+        <h3>Young Professionals</h3><div class="tagline">Ages 18–35</div>
+        <p>Time is the biggest asset at this stage. The focus is usually growth, building reserves, and forming good long-term habits.</p>
+        <ul><li>Long-horizon growth strategies</li><li>Emergency fund structuring</li><li>Early retirement account optimization</li></ul>
+      </div>
+      <div class="seg-card" style="border-top-color:#5B9E63">
+        <h3>Midlife</h3><div class="tagline">Ages 36–64</div>
+        <p>Peak earning years, often with competing priorities — balancing growth with real obligations.</p>
+        <ul><li>Diversification &amp; tax efficiency</li><li>Retirement-contribution strategy</li><li>Risk rebalancing as horizon shortens</li></ul>
+      </div>
+      <div class="seg-card" style="border-top-color:#6C8CAE">
+        <h3>Seniors</h3><div class="tagline">Ages 65+</div>
+        <p>The focus shifts from accumulation to distribution — income stability and legacy planning take priority.</p>
+        <ul><li>Sequence-of-returns risk management</li><li>Income-focused portfolio design</li><li>Estate &amp; legacy considerations</li></ul>
+      </div>
+      <div class="seg-card" style="border-top-color:#C06450">
+        <h3>Family Planning <span style="font-size:11px;color:var(--ink-soft);font-weight:400">(overlay)</span></h3><div class="tagline">Applies across any age</div>
+        <p>For clients planning around dependents — education funding, coverage, and household liquidity layered in.</p>
+        <ul><li>Education savings strategy</li><li>Life &amp; disability coverage review</li><li>Household liquidity planning</li></ul>
+      </div>
+      <div class="seg-card" style="border-top-color:#9370D8">
+        <h3>Veterans &amp; Service Members <span style="font-size:11px;color:var(--ink-soft);font-weight:400">(overlay)</span></h3><div class="tagline">Active, Guard/Reserve, or Veteran</div>
+        <p>Military service brings its own financial variables — TSP, benefits, and transition planning.</p>
+        <ul><li>TSP strategy &amp; rollovers</li><li>VA benefit coordination</li><li>Transition &amp; PCS-aware planning</li></ul>
+      </div>
+    </div>
+    <div class="overlay-note">A client can land in more than one category at once — a 29-year-old in the National Guard with two kids gets guidance shaped by all three, not just one.</div>
+  </div>
+`;
+
+document.getElementById('page-who').innerHTML = `
+  <div class="section">
+    <div class="eyebrow">Who We Serve</div>
+    <h1>Built for disciplined people building meaningful wealth.</h1>
+    <p class="lead">Novate favors military members, veterans, and federal professionals because we understand the benefits, transitions, and competing demands that come with service. Military affiliation is not required. The defining trait is a commitment to a structured, long-term financial plan.</p>
+
+    <div class="fit-grid">
+      <div class="fit-card featured">
+        <h3>Our ideal client</h3>
+        <p>A strong Novate relationship usually begins when a client has accumulated at least $100,000 in investable assets and wants those assets coordinated with the rest of their financial life.</p>
+        <ul>
+          <li>Consistent income and a demonstrated savings habit</li>
+          <li>At least $100,000 across eligible investment accounts</li>
+          <li>Multiple goals, accounts, benefits, or planning decisions to coordinate</li>
+          <li>A long-term mindset rather than a search for stock tips or guaranteed returns</li>
+          <li>Willingness to participate in reviews and follow an agreed financial roadmap</li>
+        </ul>
+      </div>
+      <div class="fit-card">
+        <h3>Military expertise, broader reach</h3>
+        <p>Novate is especially designed to understand the financial variables common to active-duty, Guard, Reserve, veteran, and federal households.</p>
+        <ul>
+          <li>TSP and civilian retirement coordination</li>
+          <li>PCS, deployment, and transition planning</li>
+          <li>VA benefits and military retirement considerations</li>
+          <li>Dual military–civilian income and benefit structures</li>
+        </ul>
+        <p style="margin-top:14px">Civilian professionals, business owners, and families who value the same discipline and accountability are equally welcome.</p>
+      </div>
+    </div>
+
+    <div class="minimum-band">
+      <div>
+        <div class="eyebrow">Private Advisory Minimum</div>
+        <div class="minimum-amount">$100,000</div>
+        <p class="lead" style="font-size:14px">The minimum helps ensure that comprehensive planning and investment management can provide enough value relative to the cost of service.</p>
+        <button class="btn primary" onclick="goto('assessment')">Check Your Fit</button>
+      </div>
+      <div>
+        <h3 style="font-family:'Fraunces',serif;font-size:22px;margin:0">Not there yet? You still have a path.</h3>
+        <div class="pathway-steps">
+          <div class="pathway-step"><b>01</b><span>Join Novate Academy for practical, no-cost financial education.</span></div>
+          <div class="pathway-step"><b>02</b><span>Build reserves, eliminate expensive debt, and increase your savings rate.</span></div>
+          <div class="pathway-step"><b>03</b><span>Use the $100,000 roadmap to organize retirement and brokerage contributions.</span></div>
+          <div class="pathway-step"><b>04</b><span>Retake the assessment when you reach the advisory minimum.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay-note"><b>Important:</b> Meeting the asset minimum does not guarantee acceptance. Novate also considers service fit, planning complexity, capacity, and whether the requested services align with the firm's capabilities.</div>
+  </div>
+`;
+
+const ACADEMY_ARTICLES = [
+  {id:'emergency-fund', tag:'Fundamentals', title:'Building Your First Emergency Fund', teaser:'How much to save, where to keep it, and how to build the habit without feeling deprived.'},
+  {id:'401k-vs-roth', tag:'Retirement', title:'401(k) vs. Roth IRA, Explained Simply', teaser:'What each account actually does, and a simple way to decide which to prioritize first.'},
+  {id:'credit-score', tag:'Credit', title:'Understanding Your Credit Score', teaser:"What actually moves the number, and what's mostly noise."},
+  {id:'cashback-trap', tag:'Credit Cards', title:'The 2% Cashback Trap', teaser:"Why chasing rewards can cost far more than they pay back — the math nobody shows you.",
+    body:[
+      "Credit card rewards are marketed as free money. The pitch is simple: spend on the card, get 1-2% back. It feels like a no-lose deal — until the actual dollar amount gets put next to the spending required to earn it.",
+      "Do the math: 2% of $10,000 is $200. That's it. Someone would need to run $10,000 of spending through a card just to earn $200 back. Put another way, for every $100 spent, the \"reward\" is $2. That's not a windfall — it's a rounding error dressed up as a bonus.",
+      "Here's where it becomes a trap: rewards cards aren't neutral — they're designed to change behavior. People consistently spend more when a card offers cashback or points than when it doesn't, because the reward creates a kind of mental permission slip to spend a little more \"since it's basically free.\" The reward is real, but it's a small percentage of a total that got bigger because the reward existed in the first place.",
+      "This hits young professionals especially hard, because the trap is most convincing right when there isn't much of a financial cushion yet. Putting everyday spending on a card to \"get the points\" feels responsible — smart, even — right up until a balance doesn't get paid in full, and 20%+ APR erases months of rewards in a single billing cycle. Carry just $1,000 on a typical card at 20% APR for one month, and the interest alone — around $16 to $17 — wipes out roughly eight months of 2% cashback earned on that same spending.",
+      "The rule worth living by: rewards are a bonus on money that was already going to be spent, never a reason to spend more, and never worth carrying a balance for. If a card gets paid in full every month and spending doesn't change because of the rewards program, the 1-2% back is a genuine, if small, perk. If the rewards are shaping how much gets spent, the \"free money\" is coming directly out of pocket — at a rate that overwhelmingly favors the card issuer, not the cardholder.",
+      "This is exactly why Novate's approach to cash flow starts with the savings rate — money is set aside automatically first, and what's left is genuinely free to spend. That structure removes the need to \"earn back\" spending through rewards math, because the spending was already sized to be affordable in the first place."
+    ]},
+  {id:'card-like-debit', tag:'Credit Cards', title:'Using a Credit Card Like a Debit Card', teaser:'How to get the security, the small rewards, and the card benefits — without the debt risk.',
+    body:[
+      "The last lesson made the case that chasing cashback isn't worth spending more to get it. This one is the other side of that coin: used correctly, a credit card can genuinely be a better everyday tool than a debit card — as long as it's treated exactly like one.",
+      "The rule is simple: only put spending on the card that the money already exists for, and set up automatic payment of the full statement balance every month, without exception. Done that way, the card stops being a source of debt risk and becomes a pass-through — the same dollars that would have come straight out of checking on a debit card now route through the credit card first, then get paid off in full, automatically, before any interest has a chance to apply.",
+      "Why bother at all? Three real advantages. First, security — credit cards carry stronger fraud protections than debit cards. If a debit card number is compromised, the money is pulled directly from checking, and getting it back can take days while it's investigated; a fraudulent credit card charge is a dispute on money that was never actually taken from an account. Second, the small cashback or rewards discussed in the last lesson — modest, but genuine, since none of the spending changed to chase them. Third, the card's built-in benefits — purchase protection, extended warranties, travel and rental car coverage — that a debit card typically doesn't offer at all.",
+      "The risk is psychological, not mathematical: a credit card doesn't feel like spending real money the way handing over cash does, and that gap is exactly what leads to overspending. A useful guardrail is to withdraw a set amount of cash each month for discretionary, guilt-free spending — treat that cash as the actual spending limit for anything flexible, and let the card absorb only what was already going to be spent anyway: recurring bills, groceries, gas, subscriptions.",
+      "Recurring bills are a particularly good fit for this approach, because putting an automatic bill payment on a credit card — paid off in full each cycle — effectively delays that payment by close to a month with zero interest, since most cards give a grace period between the statement closing and the due date. That said, this only works if the checking account is holding enough to cover the full statement balance when it comes due — the delay is a timing tool, not free money, and the cash still has to be there.",
+      "The one rule that can't be broken: never miss a payment. A missed payment doesn't just cost a late fee — it can trigger interest on the entire balance retroactively, sometimes at a penalty APR well above the card's normal rate, and once that starts compounding it can snowball into real debt quickly. Automatic full-balance payment isn't a nice-to-have here — it's the entire mechanism that makes this approach safe."
+    ]},
+  {id:'tsp-basics', tag:'Military', title:'TSP Basics for New Service Members', teaser:'Contribution matching, fund options, and mistakes to avoid early on.'},
+  {id:'debt-payoff', tag:'Debt', title:'Paying Down Debt Without Losing Momentum', teaser:'A practical framework for prioritizing which balances to attack first.'},
+  {id:'diversification', tag:'Investing 101', title:'What "Diversification" Actually Means', teaser:'Beyond the buzzword — a plain-language walkthrough with real examples.'},
+];
+
+function openArticle(id){
+  const a = ACADEMY_ARTICLES.find(x=>x.id===id);
+  if(!a) return;
+  const body = a.body
+    ? a.body.map(p=>`<p>${p}</p>`).join('')
+    : `<p>${a.teaser}</p><p class="am-note">Full lesson coming soon — this one's still being written.</p>`;
+  document.getElementById('articleModalRoot').innerHTML = `
+    <div class="article-modal-overlay" id="articleOverlay">
+      <div class="article-modal">
+        <button class="am-close" id="articleClose">✕</button>
+        <div class="am-tag">${a.tag}</div>
+        <h2>${a.title}</h2>
+        ${body}
+      </div>
+    </div>
+  `;
+  document.getElementById('articleOverlay').addEventListener('click', (e)=>{ if(e.target.id==='articleOverlay') closeArticle(); });
+  document.getElementById('articleClose').onclick = closeArticle;
+}
+function closeArticle(){ document.getElementById('articleModalRoot').innerHTML = ''; }
+window.openArticle = openArticle;
+
+document.getElementById('page-academy').innerHTML = `
+  <div class="section">
+    <div class="eyebrow">Free Education</div>
+    <h2>Novate Academy</h2>
+    <p class="lead">Straightforward, no-cost financial education — no account minimum, no sales pitch required to access it.</p>
+
+    <div class="eligibility-banner">
+      <b>Who this is for:</b> Novate Academy is free and open to anyone, with a dedicated pathway for people who have not yet reached $100,000 in investable assets. It's a starting point, not a bait-and-switch — full advisory services remain available if and when it makes sense, but there's no obligation to ever become a client.
+    </div>
+
+    <div class="article-grid">
+      ${ACADEMY_ARTICLES.map(a=>`<div class="article-card" onclick="openArticle('${a.id}')"><div class="ac-tag">${a.tag}</div><h3>${a.title}</h3><p>${a.teaser}</p></div>`).join('')}
+    </div>
+    <div id="articleModalRoot"></div>
+
+    <div class="academy-signup">
+      <h2 style="font-size:22px">Get new lessons as they publish</h2>
+      <p class="lead" style="margin:0 auto 16px">No spam, no sales calls — just the content.</p>
+      <input type="text" placeholder="you@email.com"/>
+      <button class="btn primary">Subscribe</button>
+    </div>
+  </div>
+`;
+
+document.getElementById('page-client').innerHTML = `
+  <div class="section">
+    <div class="eyebrow">Client Dashboard — Preview</div>
+    <h2>Your Novate Client Section</h2>
+    <p class="lead">Once you're an official client (after your Organize meeting, ADV delivery, and signed agreement), this is your home base — the four ongoing stages of your financial operating system, in one place.</p>
+
+    <div class="eligibility-banner" style="border-left-color:#5B9DFF">
+      <b>How you get here:</b> Complete the assessment (Step 1: Assess) → one-on-one Organize meeting with your advisor → sign your agreement → your dashboard activates with your personalized plan loaded in.
+    </div>
+
+    <div class="segment-grid">
+      <div class="seg-card" style="border-top-color:#C06450">
+        <h3>Protect</h3><div class="tagline">NFOS Level 3 — Prevent setbacks</div>
+        <p>Your Novate Protection Score and what's behind it:</p>
+        <ul>
+          <li>Emergency fund progress vs. 6-month target</li>
+          <li>Drawdown plan (which accounts, in which order, if income stops)</li>
+          <li>Insurance review status: life, disability, umbrella</li>
+          <li>Identity protection checklist</li>
+        </ul>
+      </div>
+      <div class="seg-card" style="border-top-color:#2F6DFF">
+        <h3>Invest</h3><div class="tagline">NFOS Level 4 — Grow wealth</div>
+        <p>Your Novate Investment Blueprint — the six wealth buckets:</p>
+        <ul>
+          <li>Cash reserve · Retirement accounts · Taxable brokerage</li>
+          <li>Education (529) · Hard assets · Legacy</li>
+          <li>Your allocation vs. target, per bucket</li>
+          <li>Goal → horizon → risk → allocation, in that order</li>
+        </ul>
+      </div>
+      <div class="seg-card" style="border-top-color:#5B9E63">
+        <h3>Track</h3><div class="tagline">NFOS Level 5 — Measure progress</div>
+        <p>Your Novate Progress Report, updated on a set rhythm:</p>
+        <ul>
+          <li>Quarterly: net worth, savings rate, allocation, debt, goal progress</li>
+          <li>Annual: taxes, insurance, estate plan, retirement projections</li>
+          <li>Every review documented — you always know where you stand</li>
+        </ul>
+      </div>
+      <div class="seg-card" style="border-top-color:#9370D8">
+        <h3>Adjust</h3><div class="tagline">NFOS Level 6 — Adapt to life</div>
+        <p>Life events trigger a structured reassessment, not a scramble:</p>
+        <ul>
+          <li>Marriage · divorce · children · new job · PCS move · retirement · inheritance</li>
+          <li>Each event routes back through Assess → Organize → Protect → Invest</li>
+          <li>Deliverable: an updated Financial Roadmap, not a patched-over old one</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="overlay-note">
+      <b>Note on Organize (NFOS Level 2):</b> Organize doesn't live in this dashboard — it's the one-on-one meeting with your advisor where accounts are inventoried, beneficiaries reviewed, estate documents checked, your ADV Part 2 brochure is delivered, and the advisory agreement is signed. It's the doorway between "assessment taker" and "Novate client."
+    </div>
+  </div>
+`;
+
+document.getElementById('page-contact').innerHTML = `
+  <div class="section">
+    <div class="eyebrow">Get Started</div>
+    <h2>Begin your assessment</h2>
+    <p class="lead">Fill out the short form below, or reach out directly — either way, a real person reviews everything before anything is finalized.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="field"><label>Full name</label><input type="text" placeholder="Jane Doe"/></div>
+        <div class="field"><label>Email</label><input type="text" placeholder="jane@email.com"/></div>
+        <div class="field"><label>What brings you here today?</label><textarea rows="3" placeholder="A few sentences about your goals..."></textarea></div>
+        <button class="btn primary" style="width:100%" onclick="goto('assessment')">Continue to Full Assessment →</button>
+        <p style="font-size:11.5px;color:var(--ink-soft);margin-top:10px">Opens the full assessment on this site.</p>
+      </div>
+      <div class="contact-card">
+        <div class="info-row"><span class="ik">Email</span><span>Phylesterjones@gmail.com</span></div>
+        <div class="info-row"><span class="ik">Phone</span><span>(555) 000-0000</span></div>
+        <div class="info-row"><span class="ik">Location</span><span>Colorado Springs, CO · Remote-first</span></div>
+        <div class="info-row"><span class="ik">Hours</span><span>By appointment</span></div>
+      </div>
+    </div>
+  </div>
+`;
+
+/* ============ ASSESSMENT (ported from segmentation intake) ============ */
+const AGE_CONTENT = {
+  young:  {label:'Young Professional (18–35)', color:'#5B9DFF', headline:'Building the foundation',
+    blurb:'Time is the biggest asset here — even modest, consistent contributions compound significantly over a multi-decade horizon. Emphasis is usually on growth, building emergency reserves, and establishing good habits early.'},
+  midlife:{label:'Midlife (36–64)', color:'#2F6DFF', headline:'Peak earning, competing priorities',
+    blurb:'This stage typically balances growth with responsibility — mortgage, dependents, and retirement contributions are often competing for the same dollar. Diversification and tax efficiency tend to matter more here.'},
+  senior: {label:'Senior (65+)', color:'#6C8CAE', headline:'Preserving and drawing down',
+    blurb:'The focus usually shifts from accumulation to distribution — sequence-of-returns risk, income stability, and legacy/estate planning become central considerations.'}
+};
+const FAMILY_CONTENT = {
+  label:'Family Planner', color:'#C06450',
+  blurb:'With a family in the picture, planning typically widens to include education funding, adequate life and disability coverage, and household liquidity — not just personal investment growth.'
+};
+const VETERAN_CONTENT = {
+  label:'Veteran / Military', color:'#9370D8',
+  status:{
+    'Active Duty':'Active duty status often means access to the Thrift Savings Plan, SCRA protections, and PCS-driven considerations around state residency and taxes.',
+    'National Guard / Reserves':'Guard and Reserve status often means a blend of TSP eligibility (if activated), drill pay, and civilian-employer retirement benefits that need to be coordinated together.',
+    'Veteran / Separated':'Separated veterans often need help transitioning TSP or military retirement benefits into a broader civilian investment strategy, alongside any VA disability or benefit income.',
+    'Retired (20+ years)':'Military retirees typically have a pension as an income floor, which changes how much investment risk makes sense elsewhere in the portfolio.'
+  }
+};
+function assetTier(bracket){
+  const map = {'Under $10,000':'Academy','$10,000 – $49,999':'Academy','$50,000 – $99,999':'Academy','$100,000 – $249,999':'Core','$250,000 – $999,999':'Core','$1,000,000+':'Premier'};
+  return map[bracket] || 'Academy';
+}
+function meetsAdvisoryMinimum(bracket){
+  return ['$100,000 – $249,999','$250,000 – $999,999','$1,000,000+'].includes(bracket);
+}
+let aStep = 0, aData = { family:false, veteran:false }, aRecordId = null;
+const A_TOTAL_STEPS = 6;
+const NFOS_LEVELS = [
+  {n:1, name:'ASSESS', desc:'Know where you are.'},
+  {n:2, name:'ORGANIZE', desc:'Build the structure.'},
+  {n:3, name:'PROTECT', desc:'Prevent setbacks.'},
+  {n:4, name:'INVEST', desc:'Grow wealth.'},
+  {n:5, name:'TRACK', desc:'Measure progress.'},
+  {n:6, name:'ADJUST', desc:'Adapt to life.'},
+];
+function renderPyramid(currentName){
+  return NFOS_LEVELS.map((l,i) => `
+    ${i>0?'<div class="pyramid-arrow">↓</div>':''}
+    <div class="pyramid-level ${l.name===currentName?'current':''}">
+      <span class="pl-num">${l.n}</span>
+      <span class="pl-body"><b>${l.name}</b><span>${l.desc}</span></span>
+      ${l.name===currentName?'<span class="pl-tag">You are here</span>':''}
+    </div>
+  `).join('');
+}
+function renderAIntro(){
+  document.getElementById('assessPanel').innerHTML = `
+    <div class="eyebrow" style="text-align:center">The Novate Financial Operating System</div>
+    <p class="nfos-tagline">"We don't start with stocks. We start with systems."</p>
+    <p class="nfos-subline">Get organized before you get optimized. This assessment is Step 1 — ASSESS — of the six-step system every Novate client moves through.</p>
+    <div class="pyramid">${renderPyramid('ASSESS')}</div>
+    <div class="nav-row"><span></span><button class="btn primary" id="aIntroNext">Begin Step 1: Assess →</button></div>
+  `;
+  document.getElementById('aIntroNext').onclick = () => { aStep = 1; renderAssessment(); };
+}
+function ageBracket(dobStr){
+  if(!dobStr) return null;
+  const dob = new Date(dobStr);
+  if(isNaN(dob)) return null;
+  const age = Math.floor((Date.now() - dob.getTime()) / (365.25*24*3600*1000));
+  if(age < 18) return null;
+  if(age <= 35) return 'young';
+  if(age <= 64) return 'midlife';
+  return 'senior';
+}
+function av(id){ const el = document.getElementById(id); return el ? el.value : ''; }
+function aToast(msg){ const t=document.getElementById('toast'); if(!t) return; t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2400); }
+function aEsc(s){ return (s==null?'':String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function renderAssessment(){
+  renderRibbon();
+  if(aStep===0) renderAIntro();
+  else if(aStep===1) renderAStep0();
+  else if(aStep===2) renderAStep1();
+  else if(aStep===3) renderAGoals();
+  else if(aStep===4) renderAStep2();
+  else renderAResults();
+}
+function renderRibbon(){
+  const el = document.getElementById('ribbon');
+  let html = '';
+  for(let i=0;i<A_TOTAL_STEPS;i++){
+    let cls = 'rseg';
+    if(i<aStep) cls += ' done'; else if(i===aStep) cls += ' current';
+    html += `<div class="${cls}"></div>`;
+  }
+  el.innerHTML = html;
+}
+function renderAStep0(){
+  document.getElementById('assessPanel').innerHTML = `
+    <div class="eyebrow">Step 2 of 6</div>
+    <h2>General Information</h2>
+    <p class="desc" style="color:var(--ink-soft);margin-bottom:24px">The basics — age and available investable assets are what start sorting you into the right track.</p>
+    <div class="field"><label>Full name<span class="req">*</span></label><input type="text" id="af_name" value="${aData.name||''}"/></div>
+    <div class="row2">
+      <div class="field"><label>Email<span class="req">*</span></label><input type="email" id="af_email" value="${aData.email||''}"/></div>
+      <div class="field"><label>Phone</label><input type="tel" id="af_phone" value="${aData.phone||''}"/></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Date of birth<span class="req">*</span></label><input type="date" id="af_dob" value="${aData.dob||''}"/></div>
+      <div class="field"><label>Investable assets available<span class="req">*</span></label>
+        <select id="af_assets">
+          <option value="">Select…</option>
+          ${['Under $10,000','$10,000 – $49,999','$50,000 – $99,999','$100,000 – $249,999','$250,000 – $999,999','$1,000,000+']
+            .map(o=>`<option value="${o}" ${aData.assets===o?'selected':''}>${o}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="nav-row"><button class="btn" id="aBack0">← Back</button><button class="btn primary" id="aNext0">Continue →</button></div>
+  `;
+  document.getElementById('aBack0').onclick = () => { aStep = 0; renderAssessment(); };
+  document.getElementById('aNext0').onclick = () => {
+    aData.name = av('af_name').trim(); aData.email = av('af_email').trim();
+    aData.phone = av('af_phone').trim(); aData.dob = av('af_dob'); aData.assets = av('af_assets');
+    if(!aData.name || !aData.email){ aToast('Name and email are required.'); return; }
+    const bracket = ageBracket(aData.dob);
+    if(!bracket){ aToast('Please enter a valid date of birth (18+).'); return; }
+    if(!aData.assets){ aToast('Please select an assets range.'); return; }
+    aData.ageBracket = bracket;
+    aStep = 2; renderAssessment();
+  };
+}
+function renderAStep1(){
+  document.getElementById('assessPanel').innerHTML = `
+    <div class="eyebrow">Step 3 of 6</div>
+    <h2>Life Situation</h2>
+    <p class="desc" style="color:var(--ink-soft);margin-bottom:24px">These aren't either/or — toggle everything that applies.</p>
+    <div class="toggle-card ${aData.family?'on':''}" id="aToggleFamily">
+      <div class="th"><div><div class="tt">I have a family or dependents I'm planning around</div>
+        <div class="tdesc">Spouse/partner, children, or other dependents factored into the plan.</div></div>
+        <div class="aswitch"></div></div>
+    </div>
+    <div class="subblock ${aData.family?'open':''}" id="aFamilyBlock">
+      <div class="sb-label">Family Details</div>
+      <div class="row2">
+        <div class="field"><label>Number of dependents</label><input type="text" id="af_depCount" value="${aData.depCount||''}" placeholder="e.g. 2"/></div>
+        <div class="field"><label>Ages of dependents</label><input type="text" id="af_depAges" value="${aData.depAges||''}" placeholder="e.g. 4 and 7"/></div>
+      </div>
+      <div class="field"><label>Top family financial priority</label>
+        <select id="af_famPriority"><option value="">Select…</option>
+          ${['Education savings','Life/disability insurance coverage','Home purchase or upgrade','General household security'].map(o=>`<option ${aData.famPriority===o?'selected':''}>${o}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="toggle-card ${aData.veteran?'on':''}" id="aToggleVet">
+      <div class="th"><div><div class="tt">I'm currently serving or have served in the military</div>
+        <div class="tdesc">Active duty, National Guard, Reserves, or veteran status.</div></div>
+        <div class="aswitch"></div></div>
+    </div>
+    <div class="subblock ${aData.veteran?'open':''}" id="aVetBlock">
+      <div class="sb-label">Military Details</div>
+      <div class="field"><label>Status</label>
+        <select id="af_vetStatus"><option value="">Select…</option>
+          ${Object.keys(VETERAN_CONTENT.status).map(o=>`<option ${aData.vetStatus===o?'selected':''}>${o}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field"><label>Do you have a TSP account?</label>
+        <select id="af_tsp"><option value="">Select…</option>
+          ${['Yes, currently contributing','Yes, but inactive','No'].map(o=>`<option ${aData.tsp===o?'selected':''}>${o}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="nav-row"><button class="btn" id="aBack1">← Back</button><button class="btn primary" id="aNext1">Continue →</button></div>
+  `;
+  document.getElementById('aToggleFamily').onclick = () => { aData.family = !aData.family; renderAssessment(); };
+  document.getElementById('aToggleVet').onclick = () => { aData.veteran = !aData.veteran; renderAssessment(); };
+  document.getElementById('aBack1').onclick = () => { captureAStep1(); aStep=1; renderAssessment(); };
+  document.getElementById('aNext1').onclick = () => { captureAStep1(); aStep=3; renderAssessment(); };
+}
+function captureAStep1(){
+  if(aData.family){ aData.depCount = av('af_depCount'); aData.depAges = av('af_depAges'); aData.famPriority = av('af_famPriority'); }
+  if(aData.veteran){ aData.vetStatus = av('af_vetStatus'); aData.tsp = av('af_tsp'); }
+}
+
+/* ---- GOALS STEP ---- */
+const GOAL_CONTENT = {
+  'Travel more':{icon:'✈', res:'A "travel bucket" strategy — a dedicated short-horizon fund kept separate from long-term investments, so trips never raid your retirement. We size it around your target trips per year and fund it automatically.'},
+  'Buy a home':{icon:'⌂', res:'A down-payment roadmap: how much house your cash flow actually supports, where to park the down payment while you save (hint: not stocks if it\'s under ~3 years out), and how the purchase changes the rest of your plan.'},
+  'Pay for college / education':{icon:'🎓', res:'Education funding analysis — 529 plans vs. alternatives, how much to save monthly per child based on their age, and how to balance college savings against your own retirement (there are loans for school; there are none for retirement).'},
+  'Care for aging parents':{icon:'♥', res:'A caregiving readiness review — the often-overlooked financial side of supporting parents: budgeting for potential care costs, understanding what their coverage does and doesn\'t include, and protecting your own plan while helping theirs.'},
+  'Start a business':{icon:'⚑', res:'An entrepreneur runway plan — how much personal reserve you need before making the leap, structuring finances so a business setback doesn\'t become a family setback, and retirement options for the self-employed.'},
+  'Retire early':{icon:'☀', res:'An early-retirement gap analysis — the years between early retirement and when traditional accounts unlock require their own funding strategy. We map the "bridge years" and what it takes to fund them.'},
+  'Leave a legacy':{icon:'✦', res:'Legacy structuring basics — beneficiary alignment, the role of trusts, and how to make sure what you\'ve built transfers the way you intend, coordinated with an estate attorney where needed.'},
+  'Pay off debt':{icon:'⚖', res:'A debt-payoff sequence built around your actual balances and rates — which debts to attack first, which are fine to keep, and how to pay down debt without pausing wealth-building entirely.'},
+};
+function renderAGoals(){
+  const goals = Object.keys(GOAL_CONTENT);
+  aData.goals = aData.goals || [];
+  document.getElementById('assessPanel').innerHTML = `
+    <div class="eyebrow">Step 4 of 6</div>
+    <h2>Your Goals</h2>
+    <p class="desc" style="color:var(--ink-soft);margin-bottom:24px">What is the money actually <i>for</i>? Select everything that applies — this directly shapes the resources and plan you receive.</p>
+    <div class="choice-grid cols-2">
+      ${goals.map(g=>`<label class="achoice ${aData.goals.includes(g)?'selected':''}" data-goal="${g}">
+        <input type="checkbox" ${aData.goals.includes(g)?'checked':''}/>
+        <span><b>${GOAL_CONTENT[g].icon}&nbsp; ${g}</b></span></label>`).join('')}
+    </div>
+    <div class="field" style="margin-top:20px"><label>Anything else you're working toward?</label>
+      <input type="text" id="af_otherGoal" value="${aData.otherGoal||''}" placeholder="Optional — in your own words"/></div>
+    <div class="nav-row"><button class="btn" id="aBackG">← Back</button><button class="btn primary" id="aNextG">Continue →</button></div>
+  `;
+  document.querySelectorAll('[data-goal]').forEach(el=>{
+    el.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const g = el.dataset.goal;
+      const i = aData.goals.indexOf(g);
+      if(i>=0) aData.goals.splice(i,1); else aData.goals.push(g);
+      el.classList.toggle('selected', i<0);
+      el.querySelector('input').checked = i<0;
+    });
+  });
+  document.getElementById('aBackG').onclick = () => { aData.otherGoal = av('af_otherGoal'); aStep=2; renderAssessment(); };
+  document.getElementById('aNextG').onclick = () => {
+    aData.otherGoal = av('af_otherGoal');
+    if(aData.goals.length===0 && !aData.otherGoal){ aToast('Select at least one goal so we can shape your plan.'); return; }
+    aStep=4; renderAssessment();
+  };
+}
+function renderAStep2(){
+  const objOpts = [
+    {v:'Capital growth', d:'Prioritize long-term appreciation.'},
+    {v:'Income generation', d:'Prioritize regular income and cash flow.'},
+    {v:'Capital preservation', d:'Prioritize protecting principal.'},
+    {v:'Speculation', d:'Higher risk for higher potential return.'},
+  ];
+  const riskOpts = ['Conservative','Moderately conservative','Moderate','Moderately aggressive','Aggressive'];
+  document.getElementById('assessPanel').innerHTML = `
+    <div class="eyebrow">Step 5 of 6</div>
+    <h2>Investment Style</h2>
+    <p class="desc" style="color:var(--ink-soft);margin-bottom:24px">Same questions for everyone — the recommendation on the next screen reads differently depending on your segments above.</p>
+    <div class="field"><label>Primary objective<span class="req">*</span></label>
+      <div class="choice-grid cols-2">
+        ${objOpts.map(o=>`<label class="achoice ${aData.objective===o.v?'selected':''}">
+          <input type="radio" name="aobj" value="${o.v}" ${aData.objective===o.v?'checked':''}/>
+          <span><b>${o.v}</b><span class="d">${o.d}</span></span></label>`).join('')}
+      </div>
+    </div>
+    <div class="field"><label>Risk tolerance<span class="req">*</span></label>
+      <select id="af_risk"><option value="">Select…</option>${riskOpts.map(o=>`<option ${aData.risk===o?'selected':''}>${o}</option>`).join('')}</select>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Time horizon</label>
+        <select id="af_horizon"><option value="">Select…</option>${['Under 2 years','2 – 5 years','5 – 10 years','10 – 20 years','20+ years'].map(o=>`<option ${aData.horizon===o?'selected':''}>${o}</option>`).join('')}</select>
+      </div>
+      <div class="field"><label>Liquidity needs</label>
+        <select id="af_liquidity"><option value="">Select…</option>${['Within 12 months','Occasionally, as needed','Rarely — long-term funds only'].map(o=>`<option ${aData.liquidity===o?'selected':''}>${o}</option>`).join('')}</select>
+      </div>
+    </div>
+    <div class="nav-row"><button class="btn" id="aBack2">← Back</button><button class="btn primary" id="aNext2">See Segmentation →</button></div>
+  `;
+  document.querySelectorAll('input[name="aobj"]').forEach(inp=>{
+    inp.addEventListener('change', e=>{
+      aData.objective = e.target.value;
+      document.querySelectorAll('input[name="aobj"]').forEach(i2=>i2.closest('.achoice').classList.toggle('selected', i2.checked));
+    });
+  });
+  document.getElementById('aBack2').onclick = () => { captureAStep2(); aStep=3; renderAssessment(); };
+  document.getElementById('aNext2').onclick = async () => {
+    captureAStep2();
+    if(!aData.objective || !aData.risk){ aToast('Objective and risk tolerance are required.'); return; }
+    aStep = 5; renderAssessment();
+    await saveAssessment();
+  };
+}
+function captureAStep2(){ aData.risk = av('af_risk'); aData.horizon = av('af_horizon'); aData.liquidity = av('af_liquidity'); }
+
+function renderAResults(){
+  const age = AGE_CONTENT[aData.ageBracket];
+  const tier = assetTier(aData.assets);
+  const qualified = meetsAdvisoryMinimum(aData.assets);
+  const badges = [`<span class="assess-badge" style="background:${age.color}">${age.label}</span>`];
+  if(aData.family) badges.push(`<span class="assess-badge" style="background:${FAMILY_CONTENT.color}">${FAMILY_CONTENT.label}</span>`);
+  if(aData.veteran) badges.push(`<span class="assess-badge" style="background:${VETERAN_CONTENT.color}">${VETERAN_CONTENT.label}</span>`);
+  document.getElementById('assessPanel').innerHTML = `
+    <div class="eyebrow">Step 6 of 6 — Complete</div>
+    <h2>Your Novate Financial Snapshot</h2>
+    <p class="desc" style="color:var(--ink-soft)">${aEsc(aData.name)}, you've completed Step 1: ASSESS. Here's where you land:</p>
+    <div class="assess-badges">${badges.join('')}</div>
+    ${(aData.family || aData.veteran) ? `
+    <div class="venn-wrap">${renderVenn(age.color)}</div>
+    <div class="venn-legend">
+      <span><span class="vdot" style="background:${age.color}"></span>${age.label}</span>
+      ${aData.family ? `<span><span class="vdot" style="background:${FAMILY_CONTENT.color}"></span>Family</span>` : ''}
+      ${aData.veteran ? `<span><span class="vdot" style="background:${VETERAN_CONTENT.color}"></span>Military</span>` : ''}
+    </div>` : ''}
+    <div class="assess-result">
+      <h4>${age.headline}</h4><p>${age.blurb}</p>
+      ${aData.family ? `<p><b>Family overlay —</b> ${FAMILY_CONTENT.blurb}</p>` : ''}
+      ${aData.veteran && aData.vetStatus ? `<p><b>Military overlay (${aEsc(aData.vetStatus)}) —</b> ${VETERAN_CONTENT.status[aData.vetStatus] || ''}</p>` : ''}
+    </div>
+
+    ${qualified ? `
+      <div class="qualification-box">
+        <div class="eyebrow">Advisory Pathway</div>
+        <h3 style="font-family:'Fraunces',serif;font-size:22px;margin:0 0 8px">You meet Novate's initial asset qualification.</h3>
+        <p style="margin:0;color:var(--ink-soft);line-height:1.65">Your next step is a fit consultation. Acceptance is not automatic; the conversation confirms that your needs, expectations, and requested services align with Novate's capabilities and available capacity.</p>
+      </div>` : `
+      <div class="qualification-box academy">
+        <div class="eyebrow">Your Next Stage</div>
+        <h3 style="font-family:'Fraunces',serif;font-size:22px;margin:0 0 8px">You do not qualify for private advisory services yet.</h3>
+        <p style="margin:0 0 12px;color:var(--ink-soft);line-height:1.65">Novate's current advisory minimum is $100,000 in investable assets. This is not the end of the process—it identifies the next milestone in your financial operating system.</p>
+        <p style="margin:0;color:var(--ink-soft);line-height:1.65">Your recommended path is Novate Academy: build your emergency reserve, control high-interest debt, improve your savings rate, and consistently fund retirement and brokerage accounts until you reach $100,000.</p>
+      </div>`}
+
+    <div class="assess-result" style="border-color:var(--olive)">
+      <h4>Your Matched Resources</h4>
+      <p style="margin-bottom:14px">Based on your answers, these resources match your current stage:</p>
+      ${renderMatchedResources()}
+    </div>
+    <div class="assess-result">
+      <h4>Profile Summary</h4>
+      <div class="tier-line"><span class="k">Service pathway</span><span class="v">${tier}</span></div>
+      <div class="tier-line"><span class="k">Investable assets</span><span class="v">${aEsc(aData.assets)}</span></div>
+      <div class="tier-line"><span class="k">Primary objective</span><span class="v">${aEsc(aData.objective)}</span></div>
+      <div class="tier-line"><span class="k">Risk tolerance</span><span class="v">${aEsc(aData.risk)}</span></div>
+      <div class="tier-line"><span class="k">Time horizon</span><span class="v">${aEsc(aData.horizon||'—')}</span></div>
+    </div>
+    <div class="assess-result">
+      <h4>Your Novate Roadmap</h4>
+      <div class="pyramid" style="margin-bottom:6px">${renderPyramid('ASSESS')}</div>
+    </div>
+    <div class="nav-row">
+      <button class="btn" id="aEditBtn">← Edit answers</button>
+      ${qualified ? '<button class="btn primary" id="aSaveBtn">Save &amp; Request Consultation</button>' : '<button class="btn primary" id="aAcademyBtn">Explore Novate Academy →</button>'}
+    </div>
+    ${qualified ? `<div id="schedulePanel" style="display:none;margin-top:22px">
+      <div class="assess-result" style="border-color:var(--olive)">
+        <h4>Book Your Fit Consultation</h4>
+        <p style="margin-bottom:16px">Your assessment is saved. Select a time to discuss your goals and whether Novate is the right advisory fit.</p>
+        <a class="btn primary" href="https://calendar.app.google/B9Z8UZknro3hy8oT9" target="_blank" rel="noopener">Open Scheduling Page →</a>
+      </div>
+    </div>` : ''}
+  `;
+  document.getElementById('aEditBtn').onclick = () => { aStep=1; renderAssessment(); };
+  if(qualified){
+    document.getElementById('aSaveBtn').onclick = async () => {
+      await saveAssessment();
+      aToast('Assessment saved.');
+      document.getElementById('schedulePanel').style.display = '';
+      document.getElementById('schedulePanel').scrollIntoView({behavior:'smooth'});
+    };
+  } else {
+    document.getElementById('aAcademyBtn').onclick = async () => {
+      await saveAssessment();
+      goto('academy');
+    };
+  }
+}
+function renderMatchedResources(){
+  const items = [];
+  const tier = assetTier(aData.assets);
+
+  // Age-based core resource
+  if(aData.ageBracket==='young'){
+    items.push({t:'Your Compounding Timeline', d:'A personalized projection showing what your current investable assets plus consistent contributions become over your specific horizon — time is your single biggest asset right now, and this makes it concrete instead of abstract.'});
+  } else if(aData.ageBracket==='midlife'){
+    items.push({t:'Your Priority Stack Analysis', d:'Peak earning years mean every dollar has competing jobs. This maps your specific obligations against tax-advantaged space you may not be fully using, and shows the order of operations for your situation.'});
+  } else {
+    items.push({t:'Your Income & Drawdown Map', d:'A distribution-focused review: how to convert what you\'ve built into reliable income, manage sequence-of-returns risk in the early retirement years, and keep pace with what you want your later years to look like.'});
+  }
+
+  // Overlay resources
+  if(aData.family){
+    items.push({t:'Family Financial Shield Review', d:'Coverage and liquidity check built around your ' + (aData.depCount ? aData.depCount + ' dependent(s)' : 'dependents') + (aData.famPriority ? ', with special focus on your stated priority: ' + aData.famPriority.toLowerCase() : '') + ' — the goal is that one bad year can\'t undo the plan.'});
+  }
+  if(aData.veteran){
+    const vetRes = {
+      'Active Duty':'TSP allocation review, SCRA benefit check, and PCS-aware planning — built for where military life actually puts you.',
+      'National Guard / Reserves':'Coordination plan for your TSP eligibility, drill pay, and civilian employer benefits — most Guard/Reserve members leave money on the table by treating these separately.',
+      'Veteran / Separated':'TSP transition analysis — whether to keep, roll, or restructure it within a civilian strategy, alongside any VA benefit income.',
+      'Retired (20+ years)':'Pension-aware portfolio design — your military retirement is an income floor most investors don\'t have, which changes how much risk your other assets can productively take.'
+    };
+    items.push({t:'Military Money Review', d: vetRes[aData.vetStatus] || 'A service-aware review of TSP, benefits, and transition considerations.'});
+  }
+
+  // Goal-based resources
+  (aData.goals||[]).forEach(g => {
+    if(GOAL_CONTENT[g]) items.push({t: GOAL_CONTENT[g].icon + ' ' + g, d: GOAL_CONTENT[g].res});
+  });
+  if(aData.otherGoal){
+    items.push({t:'"' + aEsc(aData.otherGoal) + '"', d:'You named this in your own words — it gets its own line in the plan and its own discussion in your consultation.'});
+  }
+
+  // Tier-based note
+  if(tier==='Academy'){
+    items.push({t:'Novate Academy Access', d:'Full free access to Novate Academy — the education track built specifically for people at your stage. The goal is to make you investable, not to sell you something before you\'re ready.'});
+  } else if(tier==='Premier'){
+    items.push({t:'Advanced Structuring Conversation', d:'At your asset level, tax placement, concentrated positions, and legacy structure typically matter as much as the investments themselves — your consultation includes this layer.'});
+  }
+
+  return items.map(i=>`<div class="tier-line" style="display:block;padding:10px 0">
+    <div style="font-weight:600;font-size:13.5px;margin-bottom:3px">${i.t}</div>
+    <div style="font-size:13px;color:var(--ink-soft);line-height:1.55">${i.d}</div>
+  </div>`).join('');
+}
+
+function renderVenn(ageColor){
+  const famOn = aData.family, vetOn = aData.veteran;
+  if(famOn && vetOn){
+    // three-circle overlap
+    return `<svg viewBox="0 0 300 200" width="280" height="187">
+      <circle cx="130" cy="90" r="70" fill="${ageColor}" fill-opacity="0.55"/>
+      <circle cx="180" cy="70" r="55" fill="${FAMILY_CONTENT.color}" fill-opacity="0.5"/>
+      <circle cx="175" cy="130" r="55" fill="${VETERAN_CONTENT.color}" fill-opacity="0.5"/>
+      <text x="95" y="55" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink)">AGE</text>
+      <text x="205" y="45" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink)">FAMILY</text>
+      <text x="205" y="165" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink)">VETERAN</text>
+    </svg>`;
+  }
+  if(famOn || vetOn){
+    // two-circle overlap
+    const other = famOn ? FAMILY_CONTENT : VETERAN_CONTENT;
+    const otherLabel = famOn ? 'FAMILY' : 'VETERAN';
+    return `<svg viewBox="0 0 300 180" width="280" height="168">
+      <circle cx="115" cy="90" r="68" fill="${ageColor}" fill-opacity="0.55"/>
+      <circle cx="185" cy="90" r="68" fill="${other.color}" fill-opacity="0.5"/>
+      <text x="75" y="94" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink)">AGE</text>
+      <text x="205" y="94" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink)">${otherLabel}</text>
+    </svg>`;
+  }
+  return '';
+}
+async function saveAssessment(){
+  const id = aRecordId || ('seg_' + Date.now());
+  aRecordId = id;
+  const payload = { ...aData, id };
+  // Browser-workflow copy: allows the advisor portal and Organize workspace
+  // to share this assessment when they are opened in the same browser.
+  // The API remains the production path for assessments submitted on other devices.
+  try{
+    const records = JSON.parse(localStorage.getItem('novateClientRecords') || '{}');
+    const existing = records[id] || {};
+    records[id] = {
+      ...existing,
+      id,
+      assessment: payload,
+      status: existing.status || (meetsAdvisoryMinimum(aData.assets) ? 'Consultation requested' : 'Academy pathway'),
+      notes: existing.notes || [],
+      createdAt: existing.createdAt || new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+    localStorage.setItem('novateClientRecords', JSON.stringify(records));
+  }catch(localErr){}
+  try{
+    const res = await fetch('/api/save-assessment', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)
+    });
+    if(!res.ok) throw new Error('save failed');
+  }catch(e){
+    // Fallback so nothing is lost if the API is briefly unavailable
+    try{ await window.storage.set('segment:'+id, JSON.stringify({id, data: aData, updatedAt: new Date().toISOString()}), false); }catch(e2){}
+  }
+}
+
+/* ---- ADVISOR: SAVED ASSESSMENTS (password-gated, real backend) + EMAIL-ME BUTTON ---- */
+const ADVISOR_EMAIL = 'Phylesterjones@gmail.com';
+let advisorKey = null;
+
+function mailtoForRow(rec){
+  const lines = [
+    `New Novate Assessment: ${rec.name || 'Unnamed'}`, '',
+    `Email: ${rec.email || '—'}`,
+    `Segment: ${rec.age_bracket || '—'}${rec.family ? ' · Family Planner' : ''}${rec.veteran ? ' · Veteran/Military' : ''}`,
+    `Objective: ${rec.objective || '—'} | Risk: ${rec.risk || '—'} | Horizon: ${rec.horizon || '—'} | Liquidity: ${rec.liquidity || '—'}`,
+    `Goals: ${rec.goals || '—'}${rec.other_goal ? ' | In their words: "'+rec.other_goal+'"' : ''}`,
+    '', 'Full record saved in the Novate database.'
+  ];
+  const subj = encodeURIComponent(`Novate Assessment — ${rec.name || 'New client'}`);
+  const body = encodeURIComponent(lines.join('\n'));
+  return `mailto:${ADVISOR_EMAIL}?subject=${subj}&body=${body}`;
+}
+
+async function refreshAdvisorList(){
+  const el = document.getElementById('advisorList');
+  if(!el) return;
+  if(!advisorKey){
+    el.innerHTML = '<div class="empty-note" style="padding:14px 0">Enter the advisor key to view saved assessments.</div>';
+    document.getElementById('advisorCount').textContent = '—';
+    return;
+  }
+  try{
+    const res = await fetch('/api/list-assessments?key=' + encodeURIComponent(advisorKey));
+    if(res.status === 401){
+      advisorKey = null;
+      el.innerHTML = '<div class="empty-note" style="padding:14px 0;color:#C06450">Incorrect key.</div>';
+      document.getElementById('advisorCount').textContent = '0';
+      return;
+    }
+    const data = await res.json();
+    const rows = data.rows || [];
+    document.getElementById('advisorCount').textContent = rows.length;
+    if(rows.length===0){ el.innerHTML = '<div class="empty-note" style="padding:14px 0">No saved assessments yet.</div>'; return; }
+    el.innerHTML = rows.map(rec=>{
+      const nm = rec.name || 'Unnamed client';
+      const dt = new Date(rec.updated_at).toLocaleDateString();
+      return `<div class="saved-item" style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)">
+        <div><b>${nm}</b> <span style="color:var(--ink-soft);font-size:12px">— ${dt}</span></div>
+        <a class="btn" href="${mailtoForRow(rec)}" style="text-decoration:none;font-size:11px;padding:7px 12px">✉ Email Me This Client</a>
+      </div>`;
+    }).join('');
+  }catch(e){
+    el.innerHTML = '<div class="empty-note" style="padding:14px 0">Could not load — try again.</div>';
+  }
+}
+
+document.getElementById('page-assessment').innerHTML = `
+  <div class="section">
+    <div class="eyebrow" style="text-align:center">Start Here</div>
+    <h2 style="text-align:center">Your Assessment</h2>
+    <p class="lead" style="margin:0 auto 30px;text-align:center">Takes about five minutes. Your answers shape everything that follows.</p>
+
+    <div style="max-width:760px;margin:0 auto 20px">
+      <button class="saved-toggle" id="advisorToggle" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--ink-soft);text-decoration:underline;cursor:pointer;background:none;border:none;text-transform:uppercase">▸ Advisor: Saved Assessments (<span id="advisorCount">0</span>)</button>
+      <div id="advisorList" style="display:none;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:14px 16px;margin-top:10px"></div>
+    </div>
+
+    <div class="ribbon" id="ribbon"></div>
+    <div class="assess-panel" id="assessPanel"></div>
+  </div>
+`;
+document.getElementById('advisorToggle').onclick = async () => {
+  const list = document.getElementById('advisorList');
+  const open = list.style.display !== 'none';
+  if(open){ list.style.display = 'none'; return; }
+  list.style.display = '';
+  if(!advisorKey){
+    const entered = prompt('Enter advisor key:');
+    if(!entered){ list.style.display = 'none'; return; }
+    advisorKey = entered;
+  }
+  await refreshAdvisorList();
+};
+renderAssessment();
+refreshAdvisorList();
+
+// Combine the service process and ideal-client material into one public page.
+// The original Who We Serve section remains in the source as reusable content,
+// but it is displayed directly beneath How It Works.
+const whoContent = document.getElementById('page-who').innerHTML;
+document.getElementById('page-services').innerHTML += whoContent;
+
+/* ============ NAV ============ */
+function goto(page){
+  ['home','about','services','academy','client','assessment','contact'].forEach(p => {
+    document.getElementById('page-'+p).classList.toggle('hide', p !== page);
+  });
+  document.querySelectorAll('.navlinks a').forEach(a => a.classList.toggle('active', a.dataset.page === page));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.querySelectorAll('.navlinks a[data-page]').forEach(a => a.addEventListener('click', () => goto(a.dataset.page)));
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
+
